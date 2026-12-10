@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zeyxd Editz Studio — Video Editing, Thumbnails & Posters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #040914;
+      --surface: #0a1426;
+      --surface-elevated: #0e1c34;
+      --border: rgba(56, 189, 248, 0.24);
+      --border-bright: rgba(96, 165, 250, 0.55);
+      --text: #ffffff;
+      --muted: #cbd5e1;
+      --blue-deep: #1d4ed8;
+      --blue-electric: #2563eb;
+      --cyan-bright: #06b6d4;
+      --ice-blue: #38bdf8;
+      --sky-light: #7dd3fc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Top Blue Multi-Variant Progress Bar */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue-electric), var(--cyan-bright), var(--ice-blue), var(--sky-light));
+      z-index: 10000;
+    }
+
+    /* =========================================================
+       BLUE MULTI-VARIANT SCROLL BACKGROUND STAGE
+       ========================================================= */
+    .vi-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      overflow: hidden;
+      background: #040914;
+    }
+
+    .layer-sky {
+      position: absolute;
+      inset: -16%;
+      background:
+        radial-gradient(circle at 72% 22%, rgba(37, 99, 235, 0.34), transparent 42%),
+        radial-gradient(circle at 24% 32%, rgba(6, 182, 212, 0.28), transparent 46%),
+        radial-gradient(circle at 52% 72%, rgba(56, 189, 248, 0.2), transparent 52%),
+        linear-gradient(180deg, #07152b 0%, #050d1c 58%, #030710 100%);
+      transform-origin: 55% 35%;
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+
+    .layer-halo {
+      position: absolute;
+      top: 10%;
+      right: 12%;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(29, 78, 216, 0.12) 48%, transparent 74%);
+      transform-origin: center center;
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+
+    /* =========================================================
+       SHATTERING BLUE-GLASS TYPOGRAPHY ("ZEYXD EDITZ STUDIO")
+       ========================================================= */
+    .shatter-stage {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      width: min(1240px, 96vw);
+      height: 280px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      user-select: none;
+      display: grid;
+      place-items: center;
+    }
+
+    .shard-piece {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      will-change: transform, opacity;
+      transition: transform 0.08s linear, opacity 0.08s linear;
+    }
+
+    .shard-main {
+      font-family: "Orbitron", "Syne", sans-serif;
+      font-size: clamp(2.4rem, 8.6vw, 7.6rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 0.96;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.24), rgba(56, 189, 248, 0.2) 45%, rgba(37, 99, 235, 0.24) 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1px rgba(125, 211, 252, 0.22);
+    }
+
+    .shard-sub {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(0.9rem, 2.6vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: 0.48em;
+      margin-top: 10px;
+      text-transform: uppercase;
+      color: rgba(56, 189, 248, 0.22);
+    }
+
+    .shard-1 { clip-path: polygon(0% 0%, 34% 0%, 26% 52%, 0% 44%); }
+    .shard-2 { clip-path: polygon(34% 0%, 68% 0%, 62% 48%, 26% 52%); }
+    .shard-3 { clip-path: polygon(68% 0%, 100% 0%, 100% 46%, 62% 48%); }
+    .shard-4 { clip-path: polygon(0% 44%, 26% 52%, 38% 100%, 0% 100%); }
+    .shard-5 { clip-path: polygon(26% 52%, 62% 48%, 72% 100%, 38% 100%); }
+    .shard-6 { clip-path: polygon(62% 48%, 100% 46%, 100% 100%, 72% 100%); }
+
+    /* Unique 3D Spinning Blue Gyro Cube in Background */
+    .gyro-wrap {
+      position: absolute;
+      top: 32%;
+      left: 16%;
+      width: 150px;
+      height: 150px;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.08s linear;
+      opacity: 0.52;
+    }
+
+    .gyro-cube {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      animation: spin3dCube 16s linear infinite;
+    }
+
+    .cube-face {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.08), rgba(6, 182, 212, 0.03));
+    }
+
+    .face-front  { transform: translateZ(75px); }
+    .face-back   { transform: rotateY(180deg) translateZ(75px); }
+    .face-right  { transform: rotateY(90deg) translateZ(75px); }
+    .face-left   { transform: rotateY(-90deg) translateZ(75px); }
+    .face-top    { transform: rotateX(90deg) translateZ(75px); }
+    .face-bottom { transform: rotateX(-90deg) translateZ(75px); }
+
+    @keyframes spin3dCube {
+      0% { transform: rotateX(18deg) rotateY(0deg) rotateZ(8deg); }
+      100% { transform: rotateX(378deg) rotateY(360deg) rotateZ(368deg); }
+    }
+
+    .layer-city {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: 12%;
+      height: 240px;
+      opacity: 0.42;
+      background:
+        linear-gradient(to top, #040914 0%, transparent 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(10, 25, 48, 0.96) 0px,
+          rgba(10, 25, 48, 0.96) 34px,
+          transparent 34px,
+          transparent 48px,
+          rgba(15, 38, 72, 0.92) 48px,
+          rgba(15, 38, 72, 0.92) 86px,
+          transparent 86px,
+          transparent 108px,
+          rgba(8, 34, 58, 0.9) 108px,
+          rgba(8, 34, 58, 0.9) 136px,
+          transparent 136px,
+          transparent 162px
+        );
+      mask-image: linear-gradient(to top, black 38%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, black 38%, transparent 100%);
+      transform-origin: center bottom;
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+
+    .layer-grid {
+      position: absolute;
+      left: -30%;
+      right: -30%;
+      bottom: -22%;
+      height: 64%;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.24) 1px, transparent 1px);
+      background-size: 62px 62px;
+      transform: rotateX(68deg);
+      transform-origin: bottom center;
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92) 15%, transparent 90%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92) 15%, transparent 90%);
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+
+    /* =========================================================
+       SHARP SURFACE CARDS & SLIDING LIQUID PILL
+       ========================================================= */
+    .sharp-panel {
+      position: relative;
+      background: linear-gradient(160deg, rgba(13, 25, 46, 0.94), rgba(7, 15, 30, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .sharp-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        380px circle at var(--gx, 50%) var(--gy, 50%),
+        rgba(125, 211, 252, 0.14),
+        rgba(37, 99, 235, 0.07) 40%,
+        transparent 72%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .sharp-panel:hover::before {
+      opacity: 1;
+    }
+
+    .liquid-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(10, 22, 42, 0.85);
+      border: 1px solid var(--border);
+    }
+
+    .liquid-blob {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      height: calc(100% - 12px);
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.55), rgba(6, 182, 212, 0.48), rgba(56, 189, 248, 0.45));
+      border: 1px solid rgba(125, 211, 252, 0.65);
+      pointer-events: none;
+      transition:
+        transform 0.36s cubic-bezier(0.25, 1, 0.5, 1),
+        width 0.36s cubic-bezier(0.25, 1, 0.5, 1);
+      z-index: 0;
+    }
+
+    .liquid-track > a,
+    .liquid-track > button {
+      position: relative;
+      z-index: 1;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .liquid-track > a:hover,
+    .liquid-track > button:hover,
+    .liquid-track > a.active,
+    .liquid-track > button.active {
+      color: #ffffff;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    /* =========================================================
+       HEADER / NAV
+       ========================================================= */
+    header {
+      position: sticky;
+      top: 10px;
+      z-index: 1000;
+      margin: 10px auto 0;
+      width: min(1200px, 94%);
+      border-radius: 20px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-family: "Orbitron", sans-serif;
+      font-size: clamp(0.92rem, 2vw, 1.06rem);
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .brand-name span {
+      background: linear-gradient(90deg, var(--ice-blue), var(--cyan-bright), #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .wa-badge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(37, 211, 102, 0.16);
+      border: 1px solid rgba(37, 211, 102, 0.55);
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #ffffff;
+      transition: transform 0.25s ease, background 0.25s ease;
+      animation: waPulse 2.8s ease-in-out infinite;
+    }
+
+    .wa-badge-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(37, 211, 102, 0.25);
+    }
+
+    .wa-icon-wrap {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      animation: waBounce 3.2s ease-in-out infinite;
+    }
+
+    .wa-icon-wrap svg {
+      width: 14px;
+      height: 14px;
+      fill: #fff;
+    }
+
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(37, 211, 102, 0); }
+      50% { box-shadow: 0 0 18px rgba(37, 211, 102, 0.35); }
+    }
+
+    @keyframes waBounce {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.1) rotate(-7deg); }
+      75% { transform: scale(1.1) rotate(7deg); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.22s ease, filter 0.22s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-electric), var(--cyan-bright));
+      color: #ffffff;
+    }
+
+    .btn-ice {
+      background: linear-gradient(135deg, var(--ice-blue), #2563eb);
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background: rgba(30, 58, 138, 0.35);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* =========================================================
+       NORMAL SCROLL FLOW SECTIONS & PREMIUM ADDITIONS
+       ========================================================= */
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 34px;
+      align-items: center;
+      padding: 56px 0 38px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--sky-light);
+      background: rgba(37, 99, 235, 0.24);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5.4vw, 4.35rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      color: #ffffff;
+    }
+
+    h1 .shine-text {
+      background: linear-gradient(90deg, var(--sky-light), var(--cyan-bright), #60a5fa, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 580px;
+      margin-bottom: 26px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .hero-aside {
+      border-radius: 22px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .aside-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(15, 31, 58, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .aside-box:hover {
+      border-color: var(--ice-blue);
+      transform: translateX(4px);
+    }
+
+    .aside-box strong {
+      display: block;
+      color: var(--sky-light);
+      font-size: 1rem;
+      margin-bottom: 3px;
+    }
+
+    .aside-box span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Premium Studio Highlights Strip */
+    .perks-strip {
+      padding: 18px 0 26px;
+    }
+
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .perk-item {
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .perk-item strong {
+      color: #ffffff;
+      font-size: 0.98rem;
+    }
+
+    .perk-item span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    section.block {
+      padding: 76px 0;
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .section-top h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .section-top p {
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* 10-Photo Grid with Sequential Clink Pop-Up Animation */
+    .photo-grid-10 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .photo-tile {
+      border-radius: 16px;
+      padding: 8px;
+      aspect-ratio: 4 / 5;
+      opacity: 0;
+      transform: scale(0.68) translateY(16px);
+      transition:
+        opacity 0.22s ease-out,
+        transform 0.34s cubic-bezier(0.22, 1.45, 0.36, 1),
+        border-color 0.22s ease;
+    }
+
+    .photo-tile.pop-in {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .photo-tile.pop-in:hover {
+      transform: scale(1.03) translateY(-4px);
+      border-color: var(--border-bright);
+    }
+
+    .photo-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 11px;
+      display: block;
+      image-rendering: -webkit-optimize-contrast;
+    }
+
+    .card {
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-bright);
+      transform: translateY(-4px);
+    }
+
+    .card.featured {
+      border-color: var(--ice-blue);
+      box-shadow: 0 18px 44px rgba(37, 99, 235, 0.24);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .chip {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(37, 99, 235, 0.28);
+      color: var(--sky-light);
+      margin-bottom: 10px;
+    }
+
+    .card.featured .chip {
+      background: rgba(6, 182, 212, 0.26);
+      color: #ffffff;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--sky-light);
+      margin: 14px 0 6px;
+    }
+
+    .price small {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 10px;
+    }
+
+    .list li::before {
+      content: "▸ ";
+      color: var(--ice-blue);
+      font-weight: bold;
+    }
+
+    /* Premium Custom Estimate Builder */
+    .estimator-card {
+      border-radius: 22px;
+      padding: 28px;
+      margin-top: 28px;
+    }
+
+    .estimator-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .estimator-head h3 {
+      font-size: 1.35rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .estimator-head p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .estimator-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .counter-box {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(15, 31, 58, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .counter-label strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.98rem;
+    }
+
+    .counter-label span {
+      color: var(--sky-light);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-bright);
+      background: rgba(37, 99, 235, 0.3);
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .step-btn:hover {
+      background: rgba(6, 182, 212, 0.45);
+      transform: scale(1.06);
+    }
+
+    .step-val {
+      min-width: 24px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #ffffff;
+    }
+
+    .estimator-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid rgba(56, 189, 248, 0.18);
+    }
+
+    .total-readout span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .total-readout strong {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--sky-light);
+    }
+
+    /* Contact Details Card */
+    .contact-card {
+      border-radius: 24px;
+      padding: 36px 28px;
+    }
+
+    .contact-top {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    .contact-top h2 {
+      font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .contact-top p {
+      color: var(--muted);
+    }
+
+    .contact-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .info-box {
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(15, 31, 58, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .info-box span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--sky-light);
+      margin-bottom: 6px;
+    }
+
+    .info-box strong {
+      display: block;
+      font-size: 1.04rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .info-box small {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      border-top: 1px solid rgba(56, 189, 248, 0.16);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Lightbox Modal for Viewing Any of the 10 Photos Large */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 12000;
+      background: rgba(2, 6, 15, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      position: relative;
+      max-width: 680px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 16px;
+      background: #0a1426;
+      border: 1px solid var(--border-bright);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8);
+    }
+
+    .lightbox-box img {
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Floating Back-to-Top Button */
+    .scroll-top-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1500;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-bright);
+      background: linear-gradient(135deg, var(--blue-electric), var(--cyan-bright));
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.4);
+    }
+
+    .scroll-top-fab.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .photo-grid-10 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .perks-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .estimator-controls,
+      .contact-info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 32px;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .liquid-track {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        padding: 11px 14px;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .header-actions .btn,
+      .header-actions .wa-badge-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 9px 12px;
+        font-size: 0.82rem;
+      }
+      .hero-btns {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero-btns .btn,
+      .hero-btns .wa-badge-btn {
+        width: 100%;
+      }
+      .photo-grid-10 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .perks-grid {
+        grid-template-columns: 1fr;
+      }
+      .card,
+      .estimator-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar" id="topBar"></div>
+
+  <!-- Blue Multi-Variant Scroll Background -->
+  <div class="vi-stage" aria-hidden="true">
+    <div class="layer-sky" id="layerSky"></div>
+    <div class="layer-halo" id="layerHalo"></div>
+
+    <!-- Shattering Blue-Glass Typography -->
+    <div class="shatter-stage" id="shatterStage">
+      <div class="shard-piece shard-1" data-dx="-160" data-dy="-110" data-rot="-16">
+        <span class="shard-main">ZEYXD EDITZ</span>
+        <span class="shard-sub">STUDIO</span>
+      </div>
+      <div class="shard-piece shard-2" data-dx="10" data-dy="-145" data-rot="8">
+        <span class="shard-main">ZEYXD EDITZ</span>
+        <span class="shard-sub">STUDIO</span>
+      </div>
+      <div class="shard-piece shard-3" data-dx="170" data-dy="-105" data-rot="15">
+        <span class="shard-main">ZEYXD EDITZ</span>
+        <span class="shard-sub">STUDIO</span>
+      </div>
+      <div class="shard-piece shard-4" data-dx="-155" data-dy="120" data-rot="14">
+        <span class="shard-main">ZEYXD EDITZ</span>
+        <span class="shard-sub">STUDIO</span>
+      </div>
+      <div class="shard-piece shard-5" data-dx="-15" data-dy="150" data-rot="-9">
+        <span class="shard-main">ZEYXD EDITZ</span>
+        <span class="shard-sub">STUDIO</span>
+      </div>
+      <div class="shard-piece shard-6" data-dx="165" data-dy="115" data-rot="-15">
+        <span class="shard-main">ZEYXD EDITZ</span>
+        <span class="shard-sub">STUDIO</span>
+      </div>
+    </div>
+
+    <!-- 3D Spinning Wireframe Cube -->
+    <div class="gyro-wrap" id="gyroWrap">
+      <div class="gyro-cube">
+        <div class="cube-face face-front"></div>
+        <div class="cube-face face-back"></div>
+        <div class="cube-face face-right"></div>
+        <div class="cube-face face-left"></div>
+        <div class="cube-face face-top"></div>
+        <div class="cube-face face-bottom"></div>
+      </div>
+    </div>
+
+    <div class="layer-city" id="layerCity"></div>
+    <div class="layer-grid" id="layerGrid"></div>
+  </div>
+
+  <!-- Sharp Surface Navigation -->
+  <header class="sharp-panel">
+    <div class="nav">
+      <a href="#home" class="brand-name" data-sound="tap">Zeyxd <span>Editz Studio</span></a>
+
+      <nav class="liquid-track" id="navTrack">
+        <span class="liquid-blob" id="navBlob"></span>
+        <a href="#home" class="active" data-sound="nav">Home</a>
+        <a href="#gallery" data-sound="nav">Edited Works</a>
+        <a href="#packages" data-sound="nav">Packages</a>
+        <a href="#contact" data-sound="nav">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://www.instagram.com/zeyxd.editz?cnvx=MXg0cWM1Z3JpN21wNQ==" target="_blank" rel="noopener" class="btn btn-ghost" data-sound="insta">
+          Instagram
+        </a>
+        <a href="https://wa.me/916282354762?text=Hi%20Zeyxd%20Editz%20Studio%2C%20I%20want%20to%20book%20an%20editing%20project." target="_blank" rel="noopener" class="wa-badge-btn" data-sound="whatsapp" aria-label="Chat with Zeyxd Editz Studio on WhatsApp">
+          <span class="wa-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+          </span>
+          <span>Zeyxd Editz Studio</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero container">
+      <div>
+        <span class="badge">REELS • YOUTUBE • SHORTS • THUMBNAILS • POSTERS</span>
+        <h1>
+          Every Cut Hits. <span class="shine-text">Every Frame Pops.</span>
+        </h1>
+        <p>
+          Welcome to <strong>Zeyxd Editz Studio</strong> — high-impact Instagram Reels, YouTube videos,
+          YouTube Shorts, click-worthy thumbnails, and bold promotional posters built for creators and brands.
+        </p>
+        <div class="hero-btns">
+          <a href="#packages" class="btn btn-primary" data-sound="tap">View Packages & Rates</a>
+          <a href="https://www.instagram.com/zeyxd.editz?cnvx=MXg0cWM1Z3JpN21wNQ==" target="_blank" rel="noopener" class="btn btn-ghost" data-sound="insta">
+            @zeyxd.editz on Instagram
+          </a>
+          <a href="https://wa.me/916282354762?text=Hi%20Zeyxd%20Editz%20Studio%2C%20I%20would%20like%20to%20discuss%20a%20custom%20edit." target="_blank" rel="noopener" class="wa-badge-btn" data-sound="whatsapp">
+            <span class="wa-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+            </span>
+            <span>Zeyxd Editz Studio</span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-aside sharp-panel">
+        <div class="aside-box">
+          <strong>Reels & YouTube Shorts</strong>
+          <span>Fast cuts, beat sync, dynamic captions & clean sound design</span>
+        </div>
+        <div class="aside-box">
+          <strong>YouTube Long-Form</strong>
+          <span>Story-driven edits, motion graphics, zooms & color grading</span>
+        </div>
+        <div class="aside-box">
+          <strong>Thumbnails & Posters</strong>
+          <span>High-CTR thumbnails, promo posters & bold brand visuals</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Premium Studio Perks Strip -->
+    <div class="perks-strip container">
+      <div class="perks-grid">
+        <div class="perk-item sharp-panel">
+          <strong>Crisp Exports</strong>
+          <span>Clean 1080p / high-res deliverables</span>
+        </div>
+        <div class="perk-item sharp-panel">
+          <strong>Creator Pacing</strong>
+          <span>Hook-focused cuts & sound design</span>
+        </div>
+        <div class="perk-item sharp-panel">
+          <strong>Custom Graphics</strong>
+          <span>Thumbnails & posters built to stand out</span>
+        </div>
+        <div class="perk-item sharp-panel">
+          <strong>Direct WhatsApp</strong>
+          <span>Fast brief sharing & smooth updates</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Normal 10-Photo Showcase with Sequential "Clink" Pop-Up Animation -->
+    <section id="gallery" class="block container">
+      <div class="section-top">
+        <div>
+          <h2>Featured Edited Works</h2>
+          <p>Pure visual showcase from Zeyxd Editz Studio — tap any photo to inspect.</p>
+        </div>
+        <a href="https://www.instagram.com/zeyxd.editz?cnvx=MXg0cWM1Z3JpN21wNQ==" target="_blank" rel="noopener" class="btn btn-ice" data-sound="insta">
+          Explore @zeyxd.editz
+        </a>
+      </div>
+
+      <div class="photo-grid-10" id="photoGrid10">
+        <button type="button" class="photo-tile sharp-panel" data-index="0" data-sound="photo" aria-label="Preview edit 1">
+          <img src="1.jpg" alt="" />
+        </button>
+        <button type="button" class="photo-tile sharp-panel" data-index="1" data-sound="photo" aria-label="Preview edit 2">
+          <img src="2.jpg" alt="" />
+        </button>
+        <button type="button" class="photo-tile sharp-panel" data-index="2" data-sound="photo" aria-label="Preview edit 3">
+          <img src="3.jpg" alt="" />
+        </button>
+        <button type="button" class="photo-tile sharp-panel" data-index="3" data-sound="photo" aria-label="Preview edit 4">
+          <img src="4.jpg" alt="" />
+        </button>
+        <button type="button" class="photo-tile sharp-panel" data-index="4" data-sound="photo" aria-label="Preview edit 5">
+          <img src="5.jpg" alt="" />
+        </button>
+        <button type="button" class="photo-tile sharp-panel" data-index="5" data-sound="photo" aria-label="Preview edit 6">
+          <img src="6.jpg" alt="" />
+        </button>
+        <button type="button" class="photo-tile sharp-panel" data-index="6" data-sound="photo" aria-label="Preview edit 7">
+          <img src="7.jpg" alt="" />
+        </button>
+        <button type="button" class="photo-tile sharp-panel" data-index="7" data-sound="photo" aria-label="Preview edit 8">
+          <img src="8.jpg" alt="" />
+        </button>
+        <button type="button" class="photo-tile sharp-panel" data-index="8" data-sound="photo" aria-label="Preview edit 9">
+          <img src="9.jpg" alt="" />
+        </button>
+        <button type="button" class="photo-tile sharp-panel" data-index="9" data-sound="photo" aria-label="Preview edit 10">
+          <img src="10.jpg" alt="" />
+        </button>
+      </div>
+    </section>
+
+    <!-- Packages Section with Sliding Liquid Glass Category Tabs + Custom Estimator -->
+    <section id="packages" class="block container">
+      <div class="section-top">
+        <div>
+          <h2>Packages & Rates</h2>
+          <p>Glide across categories or tap any package to connect directly on WhatsApp.</p>
+        </div>
+
+        <div class="liquid-track" id="catTrack" role="tablist" aria-label="Filter Packages">
+          <span class="liquid-blob" id="catBlob"></span>
+          <button class="tab-btn active" data-cat="all" data-sound="filter">All</button>
+          <button class="tab-btn" data-cat="reels" data-sound="filter">Reels & Shorts</button>
+          <button class="tab-btn" data-cat="youtube" data-sound="filter">YouTube</button>
+          <button class="tab-btn" data-cat="design" data-sound="filter">Thumbnails & Posters</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="packsGrid">
+        <!-- Basic Pack -->
+        <div class="card sharp-panel" data-cat="reels">
+          <div>
+            <span class="chip">Reels & Shorts</span>
+            <h3>Starter Reel / Short Pack</h3>
+            <p>Clean, high-energy vertical videos up to 60 seconds.</p>
+            <div class="price">₹499 <small>/ video</small></div>
+            <ul class="list">
+              <li>Tight cuts & beat-synced flow</li>
+              <li>Captions & key phrase highlights</li>
+              <li>Background music & sound effects</li>
+              <li>1080p export ready to upload</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/916282354762?text=Hi%20Zeyxd%20Editz%20Studio%2C%20I%20want%20to%20book%20the%20Starter%20Reel%20%2F%20Short%20Pack%20(%E2%82%B9499)." target="_blank" rel="noopener" class="btn btn-primary" data-sound="book">
+            Book Starter Pack
+          </a>
+        </div>
+
+        <!-- Pro Pack -->
+        <div class="card sharp-panel featured" data-cat="youtube">
+          <div>
+            <span class="chip">Popular • YouTube</span>
+            <h3>Pro YouTube Creator Pack</h3>
+            <p>Full-length YouTube edits with motion graphics and polish.</p>
+            <div class="price">₹1,499 <small>/ video</small></div>
+            <ul class="list">
+              <li>Full YouTube storytelling & pacing</li>
+              <li>Motion elements, zooms & transitions</li>
+              <li>Color grading & balanced audio mix</li>
+              <li>1 revision included</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/916282354762?text=Hi%20Zeyxd%20Editz%20Studio%2C%20I%20want%20to%20book%20the%20Pro%20YouTube%20Creator%20Pack%20(%E2%82%B91%2C499)." target="_blank" rel="noopener" class="btn btn-ice" data-sound="book">
+            Book Pro Pack
+          </a>
+        </div>
+
+        <!-- Thumbnail & Poster Pack -->
+        <div class="card sharp-panel" data-cat="design">
+          <div>
+            <span class="chip">Thumbnails & Posters</span>
+            <h3>Thumbnail & Poster Pack</h3>
+            <p>Bold thumbnails and promotional posters built to get noticed.</p>
+            <div class="price">₹799 <small>/ design</small></div>
+            <ul class="list">
+              <li>High-CTR YouTube thumbnail</li>
+              <li>Promotional or event poster</li>
+              <li>Cinematic contrast & color grade</li>
+              <li>High-res PNG / JPG delivery</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/916282354762?text=Hi%20Zeyxd%20Editz%20Studio%2C%20I%20want%20to%20order%20the%20Thumbnail%20%26%20Poster%20Pack%20(%E2%82%B9799)." target="_blank" rel="noopener" class="btn btn-primary" data-sound="book">
+            Book Design Pack
+          </a>
+        </div>
+
+        <!-- Monthly Bundle -->
+        <div class="card sharp-panel" data-cat="reels youtube design">
+          <div>
+            <span class="chip">Monthly Combo</span>
+            <h3>Creator Monthly Bundle</h3>
+            <p>Regular Reels, YouTube edits, and thumbnails bundled together.</p>
+            <div class="price">₹6,999 <small>/ month</small></div>
+            <ul class="list">
+              <li>10 Reels/Shorts + 2 YouTube edits</li>
+              <li>4 Custom thumbnails & posters</li>
+              <li>Priority turnaround on WhatsApp</li>
+              <li>Custom add-on flexibility</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/916282354762?text=Hi%20Zeyxd%20Editz%20Studio%2C%20I%20want%20the%20Creator%20Monthly%20Bundle%20(%E2%82%B96%2C999)." target="_blank" rel="noopener" class="btn btn-ghost" data-sound="book">
+            Book Monthly Bundle
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Custom Estimate & WhatsApp Brief Builder -->
+      <div class="estimator-card sharp-panel">
+        <div class="estimator-head">
+          <div>
+            <h3>Custom Project Estimate Builder</h3>
+            <p>Pick your quantities and send your custom order summary straight to WhatsApp.</p>
+          </div>
+          <span class="chip">Instant Estimate</span>
+        </div>
+
+        <div class="estimator-controls">
+          <div class="counter-box">
+            <div class="counter-label">
+              <strong>Reels / Shorts</strong>
+              <span>₹499 each</span>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-type="reels" data-delta="-1" data-sound="tap">−</button>
+              <span class="step-val" id="countReels">1</span>
+              <button type="button" class="step-btn" data-type="reels" data-delta="1" data-sound="tap">+</button>
+            </div>
+          </div>
+
+          <div class="counter-box">
+            <div class="counter-label">
+              <strong>YouTube Videos</strong>
+              <span>₹1,499 each</span>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-type="youtube" data-delta="-1" data-sound="tap">−</button>
+              <span class="step-val" id="countYoutube">0</span>
+              <button type="button" class="step-btn" data-type="youtube" data-delta="1" data-sound="tap">+</button>
+            </div>
+          </div>
+
+          <div class="counter-box">
+            <div class="counter-label">
+              <strong>Thumbnails / Posters</strong>
+              <span>₹799 each</span>
+            </div>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-type="design" data-delta="-1" data-sound="tap">−</button>
+              <span class="step-val" id="countDesign">0</span>
+              <button type="button" class="step-btn" data-type="design" data-delta="1" data-sound="tap">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="estimator-footer">
+          <div class="total-readout">
+            <span>Estimated Total</span>
+            <strong id="estimatedTotal">₹499</strong>
+          </div>
+          <a id="sendEstimateWa" href="https://wa.me/916282354762?text=Hi%20Zeyxd%20Editz%20Studio%2C%20my%20custom%20estimate%20is%20%E2%82%B9499%20(1%20Reel%2FShort%2C%200%20YouTube%20Videos%2C%200%20Thumbnails%2FPosters)." target="_blank" rel="noopener" class="wa-badge-btn" data-sound="whatsapp">
+            <span class="wa-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+            </span>
+            <span>Send Estimate via Zeyxd Editz Studio</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Details Section -->
+    <section id="contact" class="block container">
+      <div class="contact-card sharp-panel">
+        <div class="contact-top">
+          <h2>Contact Details</h2>
+          <p>
+            Reach out to <strong>Zeyxd Editz Studio</strong> for custom edits, bulk orders, or quick project briefs.
+          </p>
+        </div>
+
+        <div class="contact-info-grid">
+          <div class="info-box">
+            <span>Studio</span>
+            <strong>Zeyxd Editz Studio</strong>
+            <small>Video Editing, Thumbnails & Posters</small>
+          </div>
+          <div class="info-box">
+            <span>Instagram Handle</span>
+            <strong>@zeyxd.editz</strong>
+            <small>Portfolio reels, edits & poster drops</small>
+          </div>
+          <div class="info-box">
+            <span>Location & Booking</span>
+            <strong>Thiruvananthapuram, Kerala</strong>
+            <small>Direct WhatsApp booking & remote delivery</small>
+          </div>
+        </div>
+
+        <div class="cta-actions">
+          <a href="https://wa.me/916282354762?text=Hi%20Zeyxd%20Editz%20Studio%2C%20let%27s%20start%20a%20new%20project!" target="_blank" rel="noopener" class="wa-badge-btn" data-sound="whatsapp">
+            <span class="wa-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+            </span>
+            <span>Zeyxd Editz Studio</span>
+          </a>
+          <a href="https://www.instagram.com/zeyxd.editz?cnvx=MXg0cWM1Z3JpN21wNQ==" target="_blank" rel="noopener" class="btn btn-primary" data-sound="insta">
+            Visit @zeyxd.editz
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Zeyxd Editz Studio — Video Editing, Thumbnails & Posters.
+    </div>
+  </footer>
+
+  <!-- Photo Preview Lightbox Modal -->
+  <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Edited work preview">
+    <div class="lightbox-box">
+      <img id="lightboxImg" src="1.jpg" alt="" />
+      <div class="lightbox-bar">
+        <div class="lightbox-nav">
+          <button type="button" class="btn btn-ghost" id="prevPhotoBtn" data-sound="tap">Prev</button>
+          <button type="button" class="btn btn-ghost" id="nextPhotoBtn" data-sound="tap">Next</button>
+          <a href="https://www.instagram.com/zeyxd.editz?cnvx=MXg0cWM1Z3JpN21wNQ==" target="_blank" rel="noopener" class="btn btn-ice" data-sound="insta">Instagram</a>
+        </div>
+        <button type="button" class="btn btn-primary" id="closeLightboxBtn" data-sound="tap">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back-to-Top Floating Button -->
+  <button type="button" class="scroll-top-fab" id="scrollTopFab" aria-label="Scroll to top" data-sound="nav">↑</button>
+
+  <script>
+    const topBar = document.getElementById("topBar");
+    const layerSky = document.getElementById("layerSky");
+    const layerHalo = document.getElementById("layerHalo");
+    const gyroWrap = document.getElementById("gyroWrap");
+    const layerCity = document.getElementById("layerCity");
+    const layerGrid = document.getElementById("layerGrid");
+    const shards = document.querySelectorAll(".shard-piece");
+    const scrollTopFab = document.getElementById("scrollTopFab");
+
+    // =========================================================
+    // UNIQUE SOUND ENGINE (WEB AUDIO API)
+    // =========================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    ["pointerdown", "keydown", "touchstart"].forEach((evt) => {
+      window.addEventListener(evt, () => getAudioCtx(), { once: true, passive: true });
+    });
+
+    function playUniqueSound(type, stepIndex = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (type === "clink") {
+        const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const baseFreq = 1350 + (stepIndex % 10) * 85;
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.18, now + 0.055);
+        overtone.type = "triangle";
+        overtone.frequency.setValueAtTime(baseFreq * 2.15, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.09, now + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.09);
+        osc.connect(gain);
+        overtone.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 0.095);
+        overtone.stop(now + 0.095);
+      } else if (type === "nav") {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(780, now + 0.07);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.085);
+      } else if (type === "filter") {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      } else if (type === "book") {
+        [660, 990].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const t = now + idx * 0.065;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.08, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.15);
+        });
+      } else if (type === "whatsapp") {
+        [587.33, 880].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const t = now + idx * 0.055;
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.085, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.14);
+        });
+      } else if (type === "insta") {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(740, now);
+        osc.frequency.exponentialRampToValueAtTime(1120, now + 0.075);
+        gain.gain.setValueAtTime(0.075, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.095);
+      } else if (type === "photo") {
+        playUniqueSound("clink", 4);
+      } else {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(600, now);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.065);
+      }
+    }
+
+    document.querySelectorAll("[data-sound]").forEach((el) => {
+      el.addEventListener("click", () => {
+        playUniqueSound(el.getAttribute("data-sound"));
+      });
+    });
+
+    // =========================================================
+    // NORMAL SCROLL BACKGROUND + SHATTER TYPOGRAPHY
+    // =========================================================
+    window.addEventListener("scroll", () => {
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight;
+      const maxScroll = Math.max(document.documentElement.scrollHeight - vh, 1);
+      const progress = Math.min(Math.max(scrollY / maxScroll, 0), 1);
+
+      topBar.style.width = (progress * 100) + "%";
+      scrollTopFab.classList.toggle("show", scrollY > 360);
+
+      layerSky.style.transform = `scale(${1 + progress * 0.36}) translateY(${-progress * 32}px)`;
+      layerHalo.style.transform = `scale(${1 + progress * 0.72}) translate(${-progress * 50}px, ${progress * 35}px)`;
+      gyroWrap.style.transform = `translate(${progress * 150}px, ${-progress * 90}px) scale(${1 + progress * 0.9})`;
+      layerCity.style.transform = `scale(${1 + progress * 0.5}) translateY(${progress * 26}px)`;
+      layerGrid.style.transform = `rotateX(68deg) scale(${1 + progress * 0.45}) translateY(${progress * 36}px)`;
+
+      const shatterFactor = Math.min(scrollY / 900, 1.35);
+      shards.forEach((shard) => {
+        const dx = parseFloat(shard.dataset.dx) * shatterFactor * 1.45;
+        const dy = parseFloat(shard.dataset.dy) * shatterFactor * 1.45;
+        const rot = parseFloat(shard.dataset.rot) * shatterFactor * 1.3;
+        const scale = 1 + shatterFactor * 1.35;
+        const opacity = Math.max(0.14, 1 - shatterFactor * 0.62);
+
+        shard.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale}) rotate(${rot}deg)`;
+        shard.style.opacity = `${opacity}`;
+      });
+    }, { passive: true });
+
+    scrollTopFab.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // =========================================================
+    // PHOTO POP-UP ONE BY ONE ("CLINK... CLINK... CLINK...")
+    // =========================================================
+    const photoTiles = Array.from(document.querySelectorAll("#photoGrid10 .photo-tile"));
+    let hasTriggeredPhotoPopup = false;
+
+    function triggerClinkPopupSequence() {
+      if (hasTriggeredPhotoPopup) return;
+      hasTriggeredPhotoPopup = true;
+
+      photoTiles.forEach((tile, idx) => {
+        setTimeout(() => {
+          tile.classList.add("pop-in");
+          playUniqueSound("clink", idx);
+        }, idx * 110);
+      });
+    }
+
+    const galleryObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            triggerClinkPopupSequence();
+            galleryObserver.disconnect();
+          }
+        });
+      },
+      { threshold: 0.16 }
+    );
+
+    const gallerySection = document.getElementById("gallery");
+    if (gallerySection) galleryObserver.observe(gallerySection);
+
+    // =========================================================
+    // PHOTO LIGHTBOX PREVIEW MODAL
+    // =========================================================
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const prevPhotoBtn = document.getElementById("prevPhotoBtn");
+    const nextPhotoBtn = document.getElementById("nextPhotoBtn");
+    const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+    const photoFiles = ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg", "7.jpg", "8.jpg", "9.jpg", "10.jpg"];
+    let activePhotoIdx = 0;
+
+    function openLightbox(idx) {
+      activePhotoIdx = (idx + photoFiles.length) % photoFiles.length;
+      lightboxImg.src = photoFiles[activePhotoIdx];
+      lightboxModal.classList.add("open");
+    }
+
+    photoTiles.forEach((tile, idx) => {
+      tile.addEventListener("click", () => openLightbox(idx));
+    });
+
+    prevPhotoBtn.addEventListener("click", () => openLightbox(activePhotoIdx - 1));
+    nextPhotoBtn.addEventListener("click", () => openLightbox(activePhotoIdx + 1));
+    closeLightboxBtn.addEventListener("click", () => lightboxModal.classList.remove("open"));
+    lightboxModal.addEventListener("click", (e) => {
+      if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+    });
+    window.addEventListener("keydown", (e) => {
+      if (!lightboxModal.classList.contains("open")) return;
+      if (e.key === "Escape") lightboxModal.classList.remove("open");
+      if (e.key === "ArrowLeft") openLightbox(activePhotoIdx - 1);
+      if (e.key === "ArrowRight") openLightbox(activePhotoIdx + 1);
+    });
+
+    // =========================================================
+    // CUSTOM ESTIMATE BUILDER (CALCULATES & SENDS TO WHATSAPP)
+    // =========================================================
+    const counts = { reels: 1, youtube: 0, design: 0 };
+    const rates = { reels: 499, youtube: 1499, design: 799 };
+    const countReelsEl = document.getElementById("countReels");
+    const countYoutubeEl = document.getElementById("countYoutube");
+    const countDesignEl = document.getElementById("countDesign");
+    const estimatedTotalEl = document.getElementById("estimatedTotal");
+    const sendEstimateWaEl = document.getElementById("sendEstimateWa");
+
+    function updateEstimate() {
+      countReelsEl.textContent = counts.reels;
+      countYoutubeEl.textContent = counts.youtube;
+      countDesignEl.textContent = counts.design;
+
+      const total =
+        counts.reels * rates.reels +
+        counts.youtube * rates.youtube +
+        counts.design * rates.design;
+
+      estimatedTotalEl.textContent = "₹" + total.toLocaleString("en-IN");
+
+      const summaryText = `Hi Zeyxd Editz Studio, I checked your website estimate: ${counts.reels} Reels/Shorts, ${counts.youtube} YouTube Videos, ${counts.design} Thumbnails/Posters — Estimated Total: ₹${total.toLocaleString("en-IN")}.`;
+      sendEstimateWaEl.href = `https://wa.me/916282354762?text=${encodeURIComponent(summaryText)}`;
+    }
+
+    document.querySelectorAll(".step-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const type = btn.getAttribute("data-type");
+        const delta = Number(btn.getAttribute("data-delta"));
+        counts[type] = Math.max(0, Math.min(50, counts[type] + delta));
+        updateEstimate();
+      });
+    });
+
+    // =========================================================
+    // CURSOR HIGHLIGHT + SLIDING LIQUID GLASS PILL + FILTER
+    // =========================================================
+    document.querySelectorAll(".sharp-panel").forEach((panel) => {
+      panel.addEventListener("mousemove", (e) => {
+        const rect = panel.getBoundingClientRect();
+        panel.style.setProperty("--gx", `${e.clientX - rect.left}px`);
+        panel.style.setProperty("--gy", `${e.clientY - rect.top}px`);
+      });
+    });
+
+    function initLiquidSlider(trackId, blobId, itemSelector) {
+      const track = document.getElementById(trackId);
+      const blob = document.getElementById(blobId);
+      if (!track || !blob) return;
+
+      const items = track.querySelectorAll(itemSelector);
+      function moveBlobTo(target) {
+        if (!target) return;
+        const trackRect = track.getBoundingClientRect();
+        const itemRect = target.getBoundingClientRect();
+        const offsetLeft = itemRect.left - trackRect.left;
+        blob.style.width = `${itemRect.width}px`;
+        blob.style.transform = `translateX(${offsetLeft - 6}px)`;
+      }
+
+      const initialActive = track.querySelector(".active") || items[0];
+      requestAnimationFrame(() => moveBlobTo(initialActive));
+      window.addEventListener("resize", () => {
+        moveBlobTo(track.querySelector(".active") || items[0]);
+      });
+
+      items.forEach((item) => {
+        item.addEventListener("mouseenter", () => moveBlobTo(item));
+        item.addEventListener("click", () => {
+          items.forEach((el) => el.classList.remove("active"));
+          item.classList.add("active");
+          moveBlobTo(item);
+        });
+      });
+
+      track.addEventListener("mouseleave", () => {
+        const currentActive = track.querySelector(".active") || items[0];
+        moveBlobTo(currentActive);
+      });
+    }
+
+    initLiquidSlider("navTrack", "navBlob", "a");
+    initLiquidSlider("catTrack", "catBlob", "button");
+
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const packCards = document.querySelectorAll("#packsGrid .card");
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selected = btn.getAttribute("data-cat");
+        packCards.forEach((card) => {
+          const cats = card.getAttribute("data-cat").split(" ");
+          if (selected === "all" || cats.includes(selected)) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
