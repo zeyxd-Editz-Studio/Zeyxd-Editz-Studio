@@ -1810,5 +1810,207 @@
       });
     });
   </script>
+<!-- CLIENT REVIEWS SECTION -->
+<section id="reviews" style="padding: 48px 16px; max-width: 1000px; margin: auto;">
+  <h2 style="text-align: center; margin-bottom: 8px;">Client Reviews</h2>
+  <p style="text-align: center; opacity: 0.8; margin-bottom: 28px;">
+    Real feedback from creators, brands & clients who worked with Zeyxd Studio
+  </p>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
+    <!-- Review 1 -->
+    <div style="border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 18px; background: rgba(255,255,255,0.03);">
+      <div style="color: #fbbf24; font-size: 18px; margin-bottom: 8px;">★★★★★</div>
+      <p style="margin: 0 0 12px; line-height: 1.5;">
+        "Reels cut, pacing, and color grading came out super clean. Delivered right on time via WhatsApp."
+      </p>
+      <strong>— Client Name</strong>
+      <div style="font-size: 12px; opacity: 0.7;">Instagram Reels & Shorts</div>
+    </div>
+
+    <!-- Review 2 -->
+    <div style="border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 18px; background: rgba(255,255,255,0.03);">
+      <div style="color: #fbbf24; font-size: 18px; margin-bottom: 8px;">★★★★★</div>
+      <p style="margin: 0 0 12px; line-height: 1.5;">
+        "Great thumbnail and poster design sense. Quick revisions and smooth communication throughout."
+      </p>
+      <strong>— Client Name</strong>
+      <div style="font-size: 12px; opacity: 0.7;">YouTube Thumbnail & Poster</div>
+    </div>
+
+    <!-- Review 3 -->
+    <div style="border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 18px; background: rgba(255,255,255,0.03);">
+      <div style="color: #fbbf24; font-size: 18px; margin-bottom: 8px;">★★★★★</div>
+      <p style="margin: 0 0 12px; line-height: 1.5;">
+        "Monthly combo saved us a lot of time and effort. Quality and turnaround exceeded expectations."
+      </p>
+      <strong>— Client Name</strong>
+      <div style="font-size: 12px; opacity: 0.7;">Monthly Combo Client</div>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin-top: 26px;">
+    <a href="YOUR_GOOGLE_FORM_OR_WHATSAPP_LINK" target="_blank" rel="noopener"
+       style="display: inline-block; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid currentColor;">
+      Submit Your Review
+    </a>
+  </div>
+</section>
+<!-- AUTOMATIC SEASONAL ANIMATION: DEC 1-31 SNOWFALL -> JAN 1 HAPPY NEW YEAR 2027 -> JAN 2 NORMAL -->
+<style>
+  #zeyxd-seasonal-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+  .zeyxd-ny-banner {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.9);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    z-index: 10000;
+    pointer-events: none;
+    animation: nyPop 0.6s ease-out;
+  }
+  @keyframes nyPop {
+    0% { transform: translateX(-50%) scale(0.85); opacity: 0; }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  }
+</style>
+
+<div id="zeyxd-seasonal-layer"></div>
+
+<script>
+(function () {
+  const now = new Date();
+  const month = now.getMonth(); // 0 = Jan, 11 = Dec
+  const date = now.getDate();   // 1..31
+  const layer = document.getElementById("zeyxd-seasonal-layer");
+
+  if (!layer) return;
+
+  // 1. DECEMBER 1 TO DECEMBER 31 -> SNOWFALL ONLY
+  if (month === 11 && date >= 1 && date <= 31) {
+    const canvas = document.createElement("canvas");
+    canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;";
+    layer.appendChild(canvas);
+    const ctx = canvas.getContext("2d");
+
+    let w = (canvas.width = window.innerWidth);
+    let h = (canvas.height = window.innerHeight);
+    window.addEventListener("resize", () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    });
+
+    const flakeCount = w < 600 ? 26 : 45;
+    const flakes = Array.from({ length: flakeCount }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 2.3 + 1,
+      speedY: Math.random() * 0.9 + 0.45,
+      driftX: Math.random() * 0.6 - 0.3
+    }));
+
+    function renderSnow() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.beginPath();
+      for (const f of flakes) {
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        f.y += f.speedY;
+        f.x += f.driftX;
+        if (f.y > h) {
+          f.y = -6;
+          f.x = Math.random() * w;
+        }
+        if (f.x > w) f.x = 0;
+        if (f.x < 0) f.x = w;
+      }
+      ctx.fill();
+      requestAnimationFrame(renderSnow);
+    }
+    renderSnow();
+  }
+
+  // 2. JANUARY 1 (ONLY THAT DAY) -> HAPPY NEW YEAR 2027 + FIREWORKS
+  else if (month === 0 && date === 1) {
+    layer.innerHTML = `<div class="zeyxd-ny-banner">🎆 Happy New Year 2027 🎉</div>`;
+
+    const canvas = document.createElement("canvas");
+    canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;";
+    layer.appendChild(canvas);
+    const ctx = canvas.getContext("2d");
+
+    let w = (canvas.width = window.innerWidth);
+    let h = (canvas.height = window.innerHeight);
+    window.addEventListener("resize", () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    });
+
+    let particles = [];
+    const palette = ["#fbbf24", "#38bdf8", "#f43f5e", "#a855f7", "#34d399"];
+
+    function spawnBurst() {
+      const cx = Math.random() * w * 0.8 + w * 0.1;
+      const cy = Math.random() * h * 0.45 + h * 0.12;
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      for (let i = 0; i < 24; i++) {
+        const angle = (Math.PI * 2 * i) / 24;
+        const speed = Math.random() * 2.4 + 1.1;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    spawnBurst();
+    const burstTimer = setInterval(spawnBurst, 1150);
+
+    function renderFireworks() {
+      ctx.clearRect(0, 0, w, h);
+      particles = particles.filter((p) => p.alpha > 0.03);
+      for (const p of particles) {
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.02;
+        p.alpha *= 0.96;
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(renderFireworks);
+    }
+    renderFireworks();
+
+    window.addEventListener("beforeunload", () => clearInterval(burstTimer));
+  }
+
+  // 3. JANUARY 2 ONWARDS -> CLEAN / NORMAL (NOTHING RENDERED)
+})();
+</script>
 </body>
 </html>
