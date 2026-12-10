@@ -1810,52 +1810,152 @@
       });
     });
   </script>
-<!-- CLIENT REVIEWS SECTION -->
-<section id="reviews" style="padding: 48px 16px; max-width: 1000px; margin: auto;">
-  <h2 style="text-align: center; margin-bottom: 8px;">Client Reviews</h2>
-  <p style="text-align: center; opacity: 0.8; margin-bottom: 28px;">
-    Real feedback from creators, brands & clients who worked with Zeyxd Studio
+<!-- WORKING CUSTOMER REVIEW FORM + LIVE REVIEWS LIST -->
+<section id="zeyxd-reviews-section" style="padding: 48px 16px; max-width: 900px; margin: auto; font-family: system-ui, -apple-system, sans-serif;">
+  <h2 style="text-align: center; margin-bottom: 6px;">Client Reviews</h2>
+  <p style="text-align: center; opacity: 0.8; margin-bottom: 24px;">
+    Worked with Zeyxd Studio? Rate us and drop your feedback below.
   </p>
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
-    <!-- Review 1 -->
-    <div style="border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 18px; background: rgba(255,255,255,0.03);">
-      <div style="color: #fbbf24; font-size: 18px; margin-bottom: 8px;">★★★★★</div>
-      <p style="margin: 0 0 12px; line-height: 1.5;">
-        "Reels cut, pacing, and color grading came out super clean. Delivered right on time via WhatsApp."
-      </p>
-      <strong>— Client Name</strong>
-      <div style="font-size: 12px; opacity: 0.7;">Instagram Reels & Shorts</div>
+  <!-- Customer Input Form -->
+  <form id="zeyxd-review-form" style="border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 20px; background: rgba(255,255,255,0.04); margin-bottom: 28px;">
+    <div style="margin-bottom: 14px;">
+      <label style="display: block; font-size: 14px; margin-bottom: 6px; font-weight: 600;">Select Rating</label>
+      <div id="zeyxd-star-picker" style="display: flex; gap: 8px; font-size: 26px; cursor: pointer; user-select: none;">
+        <span data-val="1">★</span>
+        <span data-val="2">★</span>
+        <span data-val="3">★</span>
+        <span data-val="4">★</span>
+        <span data-val="5" style="color: #fbbf24;">★</span>
+      </div>
+      <input type="hidden" id="zeyxd-rating-input" value="5" />
     </div>
 
-    <!-- Review 2 -->
-    <div style="border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 18px; background: rgba(255,255,255,0.03);">
-      <div style="color: #fbbf24; font-size: 18px; margin-bottom: 8px;">★★★★★</div>
-      <p style="margin: 0 0 12px; line-height: 1.5;">
-        "Great thumbnail and poster design sense. Quick revisions and smooth communication throughout."
-      </p>
-      <strong>— Client Name</strong>
-      <div style="font-size: 12px; opacity: 0.7;">YouTube Thumbnail & Poster</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px;">
+      <input type="text" id="zeyxd-client-name" placeholder="Your Name *" required
+        style="padding: 11px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.25); color: inherit; font-size: 14px;" />
+      <input type="text" id="zeyxd-project-type" placeholder="Work Type (e.g. Reels, Thumbnail, Poster)"
+        style="padding: 11px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.25); color: inherit; font-size: 14px;" />
     </div>
 
-    <!-- Review 3 -->
-    <div style="border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 18px; background: rgba(255,255,255,0.03);">
-      <div style="color: #fbbf24; font-size: 18px; margin-bottom: 8px;">★★★★★</div>
-      <p style="margin: 0 0 12px; line-height: 1.5;">
-        "Monthly combo saved us a lot of time and effort. Quality and turnaround exceeded expectations."
-      </p>
-      <strong>— Client Name</strong>
-      <div style="font-size: 12px; opacity: 0.7;">Monthly Combo Client</div>
+    <div style="margin-bottom: 14px;">
+      <textarea id="zeyxd-review-text" rows="3" placeholder="Write your review here... *" required
+        style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.25); color: inherit; font-size: 14px; resize: vertical;"></textarea>
     </div>
-  </div>
 
-  <div style="text-align: center; margin-top: 26px;">
-    <a href="YOUR_GOOGLE_FORM_OR_WHATSAPP_LINK" target="_blank" rel="noopener"
-       style="display: inline-block; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid currentColor;">
-      Submit Your Review
-    </a>
-  </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <button type="submit"
+        style="padding: 11px 20px; border-radius: 8px; border: none; background: #fbbf24; color: #111827; font-weight: 700; cursor: pointer; font-size: 14px;">
+        Post Review
+      </button>
+      <button type="button" id="zeyxd-send-wa-btn"
+        style="padding: 11px 18px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: inherit; font-weight: 600; cursor: pointer; font-size: 14px;">
+        Send via WhatsApp
+      </button>
+    </div>
+  </form>
+
+  <!-- Reviews Display List -->
+  <div id="zeyxd-reviews-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;"></div>
 </section>
+
+<script>
+(function () {
+  const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // Replace XXXXXXXXXX with your 10-digit WhatsApp number
+  const STORAGE_KEY = "zeyxd_studio_reviews_v1";
+
+  const stars = Array.from(document.querySelectorAll("#zeyxd-star-picker span"));
+  const ratingInput = document.getElementById("zeyxd-rating-input");
+  const form = document.getElementById("zeyxd-review-form");
+  const nameEl = document.getElementById("zeyxd-client-name");
+  const typeEl = document.getElementById("zeyxd-project-type");
+  const textEl = document.getElementById("zeyxd-review-text");
+  const listEl = document.getElementById("zeyxd-reviews-list");
+  const waBtn = document.getElementById("zeyxd-send-wa-btn");
+
+  function paintStars(val) {
+    ratingInput.value = val;
+    stars.forEach((s) => {
+      s.style.color = Number(s.dataset.val) <= Number(val) ? "#fbbf24" : "rgba(255,255,255,0.25)";
+    });
+  }
+
+  stars.forEach((s) => {
+    s.addEventListener("click", () => paintStars(s.dataset.val));
+  });
+
+  function loadReviews() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveReviews(items) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+
+  function renderReviews() {
+    const items = loadReviews();
+    if (!items.length) {
+      listEl.innerHTML = `<p style="opacity: 0.7; text-align: center; grid-column: 1 / -1;">No reviews added yet. Be the first to leave a review above.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = items.map((r) => {
+      const starStr = "★".repeat(r.rating) + "☆".repeat(5 - r.rating);
+      return `
+        <div style="border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 16px; background: rgba(255,255,255,0.03);">
+          <div style="color: #fbbf24; font-size: 16px; margin-bottom: 8px;">${starStr}</div>
+          <p style="margin: 0 0 10px; line-height: 1.5; word-break: break-word;">"${escapeHtml(r.text)}"</p>
+          <strong>— ${escapeHtml(r.name)}</strong>
+          ${r.type ? `<div style="font-size: 12px; opacity: 0.7; margin-top: 2px;">${escapeHtml(r.type)}</div>` : ""}
+        </div>
+      `;
+    }).join("");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = nameEl.value.trim();
+    const type = typeEl.value.trim();
+    const text = textEl.value.trim();
+    const rating = Number(ratingInput.value) || 5;
+
+    if (!name || !text) return;
+
+    const current = loadReviews();
+    current.unshift({ name, type, text, rating });
+    saveReviews(current);
+    renderReviews();
+
+    form.reset();
+    paintStars(5);
+  });
+
+  waBtn.addEventListener("click", function () {
+    const name = nameEl.value.trim() || "Client";
+    const type = typeEl.value.trim() || "Editing / Design";
+    const text = textEl.value.trim() || "Great work!";
+    const rating = ratingInput.value || "5";
+    const msg = encodeURIComponent(
+      `New Review for Zeyxd Studio\nName: ${name}\nService: ${type}\nRating: ${rating}/5 Stars\nReview: ${text}`
+    );
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener");
+  });
+
+  paintStars(5);
+  renderReviews();
+})();
+</script>
 <!-- AUTOMATIC SEASONAL ANIMATION: DEC 1-31 SNOWFALL -> JAN 1 HAPPY NEW YEAR 2027 -> JAN 2 NORMAL -->
 <style>
   #zeyxd-seasonal-layer {
