@@ -284,10 +284,10 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-            font-size: 11px;
+        /* Photo frame styling (read-only) */
+        .photo-frame {
+            position: relative;
+            overflow: hidden;
         }
 
         /* Spinning vinyl animation */
@@ -324,10 +324,6 @@
 </head>
 <body class="py-4 px-2 sm:py-6">
 
-    <!-- Floating Music Control Bar -->
-    <div class="fixed top-3 right-3 z-[200] flex items-center gap-2">
-        <button id="openSongModalBtn" title="Customize Song"
-            class="bg-[#fdfbf7]/90 backdrop-blur border border-[#c5a059] text-[#8a641d] px-3 py-2 rounded-full shadow-md hover:bg-[#f5ebd6] transition flex items-center gap-1.5 text-xs font-cinzel font-semibold">
     <!-- Floating Minimal Music Control Button -->
     <div class="fixed top-3 right-3 z-[200] flex items-center">
         <input type="file" id="audioFileInput" accept="audio/*" class="hidden">
@@ -339,9 +335,6 @@
 
     <!-- Hidden Audio Element -->
     <audio id="bgAudio" loop autoplay preload="auto"></audio>
-
-    <!-- Hidden File Inputs for Photo Customization -->
-    <input type="file" id="photoUploadInput" accept="image/*" class="hidden">
 
     <!-- Main Passport Scene -->
     <main class="w-full flex flex-col items-center justify-center">
@@ -475,14 +468,10 @@
 
                                 <!-- Centered Passport Size Couple Photo -->
                                 <div class="flex flex-col items-center mb-3">
-                                    <div class="photo-frame w-28 h-32 rounded border-2 border-[#c5a059] shadow-md bg-[#efe8d8] p-1" onclick="triggerPhotoUpload('couplePhoto')">
+                                    <div class="photo-frame w-28 h-32 rounded border-2 border-[#c5a059] shadow-md bg-[#efe8d8] p-1">
                                         <img id="couplePhoto" src="couple-photo-1.jpg"
                                              onerror="this.src='https://placehold.co/300x360/f3ece0/8a641d?text=Couple+Photo+1'"
                                              alt="Couple Photo" class="w-full h-full object-cover rounded-sm">
-                                        <div class="photo-overlay rounded-sm">
-                                            <i class="fa-solid fa-camera mb-1"></i>
-                                            <span>Change Photo</span>
-                                        </div>
                                     </div>
                                     <h2 id="p1CoupleNames" class="font-playfair text-xl font-bold text-[#2c241b] mt-2">Joseph &amp; Maria</h2>
                                     <p id="p1WeddingDate" class="font-cinzel text-[11px] tracking-[0.15em] text-[#997128] font-semibold">
@@ -567,14 +556,10 @@
 
                                 <!-- Groom Photo & Basic Info -->
                                 <div class="flex items-center gap-4 mb-4">
-                                    <div class="photo-frame w-28 h-36 flex-shrink-0 rounded border-2 border-[#c5a059] shadow-md bg-[#efe8d8] p-1" onclick="triggerPhotoUpload('groomPhoto')">
+                                    <div class="photo-frame w-28 h-36 flex-shrink-0 rounded border-2 border-[#c5a059] shadow-md bg-[#efe8d8] p-1">
                                         <img id="groomPhoto" src="groom-photo-1.jpg"
                                              onerror="this.src='https://placehold.co/280x360/f3ece0/8a641d?text=Groom+Photo+1'"
                                              alt="Groom Photo" class="w-full h-full object-cover rounded-sm">
-                                        <div class="photo-overlay rounded-sm">
-                                            <i class="fa-solid fa-camera mb-1"></i>
-                                            <span>Edit</span>
-                                        </div>
                                     </div>
                                     <div class="flex-1">
                                         <p class="font-cinzel text-[9px] tracking-[0.2em] text-[#997128] uppercase">The Groom</p>
@@ -646,14 +631,10 @@
 
                                 <!-- Bride Photo & Basic Info -->
                                 <div class="flex items-center gap-4 mb-4">
-                                    <div class="photo-frame w-28 h-36 flex-shrink-0 rounded border-2 border-[#c5a059] shadow-md bg-[#efe8d8] p-1" onclick="triggerPhotoUpload('bridePhoto')">
+                                    <div class="photo-frame w-28 h-36 flex-shrink-0 rounded border-2 border-[#c5a059] shadow-md bg-[#efe8d8] p-1">
                                         <img id="bridePhoto" src="bride-photo-1.jpg"
                                              onerror="this.src='https://placehold.co/280x360/f3ece0/8a641d?text=Bride+Photo+1'"
                                              alt="Bride Photo" class="w-full h-full object-cover rounded-sm">
-                                        <div class="photo-overlay rounded-sm">
-                                            <i class="fa-solid fa-camera mb-1"></i>
-                                            <span>Edit</span>
-                                        </div>
                                     </div>
                                     <div class="flex-1">
                                         <p class="font-cinzel text-[9px] tracking-[0.2em] text-[#997128] uppercase">The Bride</p>
@@ -728,38 +709,34 @@
                                 <!-- Polaroid Grid -->
                                 <div class="grid grid-cols-2 gap-3.5 px-1">
                                     <div class="polaroid -rotate-2">
-                                        <div class="photo-frame h-28 bg-[#efe8d8]" onclick="triggerPhotoUpload('moment1')">
+                                        <div class="photo-frame h-28 bg-[#efe8d8]">
                                             <img id="moment1" src="photo-1.jpg"
                                                  onerror="this.src='https://placehold.co/300x260/f3ece0/8a641d?text=Photo+1'"
                                                  class="w-full h-full object-cover">
-                                            <div class="photo-overlay"><i class="fa-solid fa-camera"></i></div>
                                         </div>
                                     </div>
 
                                     <div class="polaroid rotate-2 mt-2">
-                                        <div class="photo-frame h-28 bg-[#efe8d8]" onclick="triggerPhotoUpload('moment2')">
+                                        <div class="photo-frame h-28 bg-[#efe8d8]">
                                             <img id="moment2" src="photo-2.jpg"
                                                  onerror="this.src='https://placehold.co/300x260/f3ece0/8a641d?text=Photo+2'"
                                                  class="w-full h-full object-cover">
-                                            <div class="photo-overlay"><i class="fa-solid fa-camera"></i></div>
                                         </div>
                                     </div>
 
                                     <div class="polaroid rotate-1">
-                                        <div class="photo-frame h-28 bg-[#efe8d8]" onclick="triggerPhotoUpload('moment3')">
+                                        <div class="photo-frame h-28 bg-[#efe8d8]">
                                             <img id="moment3" src="photo-3.jpg"
                                                  onerror="this.src='https://placehold.co/300x260/f3ece0/8a641d?text=Photo+3'"
                                                  class="w-full h-full object-cover">
-                                            <div class="photo-overlay"><i class="fa-solid fa-camera"></i></div>
                                         </div>
                                     </div>
 
                                     <div class="polaroid -rotate-2 mt-2">
-                                        <div class="photo-frame h-28 bg-[#efe8d8]" onclick="triggerPhotoUpload('moment4')">
+                                        <div class="photo-frame h-28 bg-[#efe8d8]">
                                             <img id="moment4" src="photo-4.jpg"
                                                  onerror="this.src='https://placehold.co/300x260/f3ece0/8a641d?text=Photo+4'"
                                                  class="w-full h-full object-cover">
-                                            <div class="photo-overlay"><i class="fa-solid fa-camera"></i></div>
                                         </div>
                                     </div>
                                 </div>
@@ -987,6 +964,7 @@
                 class="w-10 h-10 rounded-full bg-[#fdfbf7] border border-[#c5a059] text-[#8a641d] shadow hover:bg-[#f4ebd8] disabled:opacity-40 transition flex items-center justify-center">
                 <i class="fa-solid fa-chevron-right"></i>
             </button>
+        </div>
         <p class="text-[11px] font-cinzel tracking-[0.14em] text-[#5c4b36]/80 mt-2 text-center px-3">
             <span class="hidden sm:inline">Scroll mouse wheel or use arrows to flip pages</span>
             <span class="inline sm:hidden">Swipe right ← left to flip pages</span>
@@ -1400,24 +1378,6 @@
             link.click();
             showToast('Wedding card downloaded!');
         }
-
-        const photoUploadInput = document.getElementById('photoUploadInput');
-        let activePhotoImgId = null;
-        function triggerPhotoUpload(imgId) {
-            activePhotoImgId = imgId;
-            photoUploadInput.click();
-        }
-
-        photoUploadInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file || !activePhotoImgId) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                document.getElementById(activePhotoImgId).src = ev.target.result;
-                showToast('Photo updated!');
-            };
-            reader.readAsDataURL(file);
-        });
 
         /* =========================================================
            MINIMAL BACKGROUND MUSIC PLAYER (AUTOPLAY ENABLED)
