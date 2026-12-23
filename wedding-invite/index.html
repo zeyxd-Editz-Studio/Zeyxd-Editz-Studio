@@ -28,9 +28,7 @@
       font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Noto Serif Malayalam", sans-serif;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--bg);
@@ -65,15 +63,8 @@
       pointer-events: none;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1180px, 92%);
-      margin: 0 auto;
-    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1180px, 92%); margin: 0 auto; }
 
     .sharp-panel {
       position: relative;
@@ -115,12 +106,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .btn {
       display: inline-flex;
@@ -136,32 +122,12 @@
       transition: transform 0.2s ease, filter 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-primary { background: linear-gradient(135deg, var(--blue-electric), var(--cyan-bright)); color: #ffffff; }
+    .btn-ghost { background: rgba(30, 58, 138, 0.34); border: 1px solid var(--border); color: #ffffff; }
+    .btn-wa { background: rgba(37, 211, 102, 0.16); border: 1px solid rgba(37, 211, 102, 0.55); color: #ffffff; }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--blue-electric), var(--cyan-bright));
-      color: #ffffff;
-    }
-
-    .btn-ghost {
-      background: rgba(30, 58, 138, 0.34);
-      border: 1px solid var(--border);
-      color: #ffffff;
-    }
-
-    .btn-wa {
-      background: rgba(37, 211, 102, 0.16);
-      border: 1px solid rgba(37, 211, 102, 0.55);
-      color: #ffffff;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 50px 0 30px;
-    }
+    .hero { text-align: center; padding: 50px 0 30px; }
 
     .badge {
       display: inline-block;
@@ -191,12 +157,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p {
-      max-width: 660px;
-      margin: 0 auto 28px;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
+    .hero p { max-width: 660px; margin: 0 auto 28px; color: var(--muted); font-size: 0.98rem; }
 
     .filter-bar {
       display: flex;
@@ -222,11 +183,7 @@
       transition: all 0.22s ease;
     }
 
-    .filter-btn:hover {
-      border-color: var(--border-bright);
-      color: #ffffff;
-    }
-
+    .filter-btn:hover { border-color: var(--border-bright); color: #ffffff; }
     .filter-btn.active {
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.72), rgba(6, 182, 212, 0.62));
       border-color: rgba(125, 211, 252, 0.75);
@@ -255,10 +212,7 @@
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .demo-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--border-bright);
-    }
+    .demo-card:hover { transform: translateY(-5px); border-color: var(--border-bright); }
 
     .demo-preview {
       position: relative;
@@ -348,105 +302,59 @@
       pointer-events: none;
     }
 
-    .theme-muslim-white {
-      background: radial-gradient(circle at 50% 25%, #FFFFFF, #F5EFE2);
-      color: #1A4738;
+    .mini-phone.theme-muslim-white {
+      background: radial-gradient(circle at 50% 25%, #FFFFFF, #F5EFE2) !important;
+      color: #1A4738 !important;
+      border-color: rgba(184, 149, 82, 0.65) !important;
     }
-    .theme-muslim-white .mini-phone-arch {
-      border: 1px solid rgba(184, 149, 82, 0.55);
-    }
-    .theme-muslim-white .mini-accent { color: #B89552; }
-    .theme-muslim-white .mini-btn {
-      border: 1px solid #B89552;
-      color: #1A4738;
-      background: rgba(255, 255, 255, 0.78);
-    }
-
-    .theme-christian-ivory {
-      background: radial-gradient(circle at 50% 25%, #FFFFFF, #EFECE6);
-      color: #2B3A4A;
-    }
-    .theme-christian-ivory .mini-phone-arch {
-      border: 1px solid rgba(154, 134, 98, 0.48);
-    }
-    .theme-christian-ivory .mini-accent { color: #9A8662; }
-    .theme-christian-ivory .mini-btn {
-      border: 1px solid #9A8662;
-      color: #2B3A4A;
-      background: rgba(255, 255, 255, 0.8);
+    .mini-phone.theme-muslim-white .mini-phone-arch { border: 1px solid rgba(184, 149, 82, 0.55); }
+    .mini-phone.theme-muslim-white .mini-accent { color: #B89552 !important; }
+    .mini-phone.theme-muslim-white .mini-btn {
+      border: 1px solid #B89552 !important;
+      color: #1A4738 !important;
+      background: rgba(255, 255, 255, 0.78) !important;
     }
 
-    .theme-hindu-royal {
-      background: radial-gradient(circle at 50% 25%, #FFF8EE, #F3DFC4);
-      color: #6B1F23;
+    .mini-phone.theme-christian-ivory {
+      background: radial-gradient(circle at 50% 25%, #FFFFFF, #EFECE6) !important;
+      color: #2B3A4A !important;
+      border-color: rgba(154, 134, 98, 0.58) !important;
     }
-    .theme-hindu-royal .mini-phone-arch {
-      border: 1px solid rgba(184, 134, 45, 0.55);
-    }
-    .theme-hindu-royal .mini-accent { color: #B8862D; }
-    .theme-hindu-royal .mini-btn {
-      border: 1px solid #B8862D;
-      color: #6B1F23;
-      background: rgba(255, 248, 238, 0.85);
-    }
-
-    .mini-symbol {
-      font-size: 1.35rem;
-      line-height: 1;
-      margin-bottom: 6px;
-      position: relative;
-      z-index: 2;
+    .mini-phone.theme-christian-ivory .mini-phone-arch { border: 1px solid rgba(154, 134, 98, 0.48); }
+    .mini-phone.theme-christian-ivory .mini-accent { color: #9A8662 !important; }
+    .mini-phone.theme-christian-ivory .mini-btn {
+      border: 1px solid #9A8662 !important;
+      color: #2B3A4A !important;
+      background: rgba(255, 255, 255, 0.8) !important;
     }
 
-    .mini-script {
-      font-family: "Amiri", "Cormorant Garamond", Georgia, serif;
-      font-size: 1.25rem;
-      line-height: 1.35;
-      margin-bottom: 4px;
-      position: relative;
-      z-index: 2;
+    .mini-phone.theme-hindu-maroon,
+    .mini-phone.theme-hindu-royal {
+      background: radial-gradient(circle at 50% 22%, #8e1a31 0%, #5c0c1d 58%, #38050f 100%) !important;
+      color: #fff4e4 !important;
+      border-color: #e3bd6f !important;
+    }
+    .mini-phone.theme-hindu-maroon .mini-phone-arch,
+    .mini-phone.theme-hindu-royal .mini-phone-arch { border: 1.5px solid rgba(227, 189, 111, 0.72) !important; }
+    .mini-phone.theme-hindu-maroon .mini-accent,
+    .mini-phone.theme-hindu-royal .mini-accent,
+    .mini-phone.theme-hindu-maroon .mini-symbol,
+    .mini-phone.theme-hindu-royal .mini-symbol,
+    .mini-phone.theme-hindu-maroon .mini-tagline,
+    .mini-phone.theme-hindu-royal .mini-tagline { color: #e3bd6f !important; }
+    .mini-phone.theme-hindu-maroon .mini-btn,
+    .mini-phone.theme-hindu-royal .mini-btn {
+      border: 1px solid #e3bd6f !important;
+      color: #3f0713 !important;
+      background: #e3bd6f !important;
     }
 
-    .mini-tagline {
-      font-size: 0.52rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .mini-initials {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 2.25rem;
-      font-weight: 600;
-      line-height: 1.05;
-      margin-bottom: 8px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .mini-date {
-      font-size: 0.56rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      opacity: 0.82;
-      margin-bottom: 14px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .mini-btn {
-      padding: 6px 16px;
-      font-size: 0.56rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      position: relative;
-      z-index: 2;
-    }
+    .mini-symbol { font-size: 1.35rem; line-height: 1; margin-bottom: 6px; position: relative; z-index: 2; }
+    .mini-script { font-family: "Amiri", "Cormorant Garamond", Georgia, serif; font-size: 1.25rem; line-height: 1.35; margin-bottom: 4px; position: relative; z-index: 2; }
+    .mini-tagline { font-size: 0.52rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 8px; position: relative; z-index: 2; }
+    .mini-initials { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.25rem; font-weight: 600; line-height: 1.05; margin-bottom: 8px; position: relative; z-index: 2; }
+    .mini-date { font-size: 0.56rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; margin-bottom: 14px; position: relative; z-index: 2; }
+    .mini-btn { padding: 6px 16px; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; position: relative; z-index: 2; }
 
     .mini-petal {
       position: absolute;
@@ -469,34 +377,10 @@
       100% { transform: translateY(330px) translateX(-8px) rotate(220deg); opacity: 0; }
     }
 
-    .demo-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-      gap: 16px;
-    }
-
-    .demo-title {
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .demo-desc {
-      font-size: 0.89rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .feature-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .demo-body { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 16px; }
+    .demo-title { font-size: 1.18rem; font-weight: 800; color: #ffffff; margin-bottom: 6px; }
+    .demo-desc { font-size: 0.89rem; color: var(--muted); margin-bottom: 12px; }
+    .feature-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .feature-tag {
       padding: 3px 9px;
       border-radius: 8px;
@@ -507,11 +391,7 @@
       border: 1px solid rgba(56, 189, 248, 0.2);
     }
 
-    .demo-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .demo-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .slot-card {
       border-radius: 22px;
@@ -527,44 +407,9 @@
       gap: 14px;
     }
 
-    .slot-num {
-      font-family: "Orbitron", sans-serif;
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: var(--ice-blue);
-      opacity: 0.78;
-    }
-
-    .slot-card h3 {
-      font-size: 1.15rem;
-      color: #ffffff;
-    }
-
-    .slot-card p {
-      color: var(--muted);
-      font-size: 0.88rem;
-      max-width: 260px;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 46px 22px;
-      border-radius: 22px;
-      border: 1px dashed rgba(56, 189, 248, 0.36);
-      background: rgba(10, 20, 38, 0.7);
-    }
-
-    .empty-state h3 {
-      font-size: 1.25rem;
-      margin-bottom: 8px;
-    }
-
-    .empty-state p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 18px;
-    }
+    .slot-num { font-family: "Orbitron", sans-serif; font-size: 1.25rem; font-weight: 900; color: var(--ice-blue); opacity: 0.78; }
+    .slot-card h3 { font-size: 1.15rem; color: #ffffff; }
+    .slot-card p { color: var(--muted); font-size: 0.88rem; max-width: 260px; }
 
     footer {
       border-top: 1px solid rgba(56, 189, 248, 0.16);
@@ -573,30 +418,14 @@
       color: var(--muted);
       font-size: 0.86rem;
     }
-
-    footer a {
-      color: var(--sky-light);
-      font-weight: 600;
-    }
+    footer a { color: var(--sky-light); font-weight: 600; }
 
     @media (max-width: 640px) {
-      .nav {
-        padding: 10px 14px;
-      }
-      .nav-actions {
-        width: 100%;
-      }
-      .nav-actions .btn {
-        flex: 1;
-        padding: 9px 12px;
-        font-size: 0.82rem;
-      }
-      .hero {
-        padding: 36px 0 24px;
-      }
-      .demo-actions {
-        grid-template-columns: 1fr;
-      }
+      .nav { padding: 10px 14px; }
+      .nav-actions { width: 100%; }
+      .nav-actions .btn { flex: 1; padding: 9px 12px; font-size: 0.82rem; }
+      .hero { padding: 36px 0 24px; }
+      .demo-actions { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -622,9 +451,8 @@
       <h1>Wedding <span>Digital Invitations</span></h1>
       <p>
         താഴെയുള്ള ഡെമോകളിൽ ഇഷ്ടപ്പെട്ട തീം സെലക്ട് ചെയ്ത് ലൈവായി തുറന്നു നോക്കാം —
-        ഓരോന്നും പാട്ട്, കൗണ്ട്ഡൗൺ, മാപ്പ്, കലണ്ടർ, കുടുംബ വിവരങ്ങൾ എന്നിവയോടെ ക്ലയന്റിന് അനുസരിച്ച് കസ്റ്റമൈസ് ചെയ്ത് കൊടുക്കും.
+        ഓരോന്നും പാട്ട്, കൗണ്ട്ഡൗൺ, മാപ്പ്, കലണ്ടർ, കുടുംബ വിവരങ്ങൾ എന്നിവയോടെ കസ്റ്റമൈസ് ചെയ്ത് കൊടുക്കും.
       </p>
-
       <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter wedding invitation demos"></div>
     </section>
 
@@ -639,14 +467,6 @@
   </footer>
 
   <script>
-    /* =========================================================================
-       ▼ ഭാവിയിൽ പുതിയ ഡെമോകൾ (02, 03, 04...) ആഡ് ചെയ്യേണ്ട സ്ഥലം ഇവിടെയാണ് ▼
-       - ഓരോ പുതിയ ഇൻവിറ്റേഷനും demo-2/, demo-3/ എന്നീ ഫോൾഡറുകളിൽ ഇട്ട ശേഷം
-         താഴെയുള്ള DEMOS ലിസ്റ്റിൽ ഒരു പുതിയ { ... } ബ്ലോക്ക് മാത്രം ചേർത്താൽ മതി.
-       - വീഡിയോ ഉണ്ടെങ്കിൽ: previewVideo: "demo-2/preview.mp4" കൊടുക്കുക.
-       - ഫോട്ടോ ഉണ്ടെങ്കിൽ: previewImage: "demo-2/preview.jpg" കൊടുക്കുക.
-       - ഒന്നുമില്ലെങ്കിൽ: themeClass ("theme-muslim-white" / "theme-christian-ivory" / "theme-hindu-royal") ഉപയോഗിക്കും.
-       ========================================================================= */
     const WHATSAPP_NUMBER = "916282354762";
 
     const DEMOS = [
@@ -667,7 +487,8 @@
         initials: "A & F",
         dateText: "27 · Dec · 2026",
         showPetals: true
-      },,{
+      },
+      {
         number: "02",
         category: "hindu",
         categoryLabel: "Hindu",
@@ -685,62 +506,16 @@
         dateText: "18 · Apr · 2027",
         showPetals: true
       }
-      /* 2-ാമത്തെ ഡെമോ ആഡ് ചെയ്യുമ്പോൾ താഴെയുള്ള മാതൃക ഇവിടെ പേസ്റ്റ് ചെയ്യുക:
-      ,{
-        number: "02",
-        category: "christian",
-        categoryLabel: "Christian",
-        title: "Ivory Elegance Church Theme",
-        subtitle: "Betrothal, Holy Matrimony & Reception with music, countdown & map.",
-        tags: ["Music & ENTER", "Church & Map", "Calendar", "Wishes"],
-        demoUrl: "demo-2/",
-        previewVideo: "",
-        previewImage: "",
-        themeClass: "theme-christian-ivory",
-        symbol: "✦",
-        scriptText: "Two Hearts, One Promise",
-        tagline: "Wedding Invitation",
-        initials: "J & M",
-        dateText: "14 · Feb · 2027",
-        showPetals: true
-      }
-      */
-
-      /* 3-ാമത്തെ ഡെമോ ആഡ് ചെയ്യുമ്പോൾ താഴെയുള്ള മാതൃക ഇവിടെ പേസ്റ്റ് ചെയ്യുക:
-      ,{
-        number: "03",
-        category: "hindu",
-        categoryLabel: "Hindu",
-        title: "Royal Gold Muhurtham Theme",
-        subtitle: "Muhurtham, Sadhya & Reception with animated petals, countdown & family details.",
-        tags: ["Music & ENTER", "Muhurtham", "Maps & Cal", "Family Cards"],
-        demoUrl: "demo-3/",
-        previewVideo: "",
-        previewImage: "",
-        themeClass: "theme-hindu-royal",
-        symbol: "❀",
-        scriptText: "വിവാഹ ക്ഷണം",
-        tagline: "Wedding Ceremony",
-        initials: "A & S",
-        dateText: "20 · Mar · 2027",
-        showPetals: true
-      }
-      */
     ];
-    /* =========================================================================
-       ▲ ഇതിനു താഴെയുള്ള കോഡ് ഒന്നും മാറ്റേണ്ടതില്ല ▲
-       ========================================================================= */
 
     (function () {
       "use strict";
-
       const CATEGORIES = [
         { id: "all", label: "All Demos" },
         { id: "muslim", label: "Muslim" },
         { id: "christian", label: "Christian" },
         { id: "hindu", label: "Hindu" }
       ];
-
       let activeCategory = "all";
       const filterBar = document.getElementById("filterBar");
       const demosGrid = document.getElementById("demosGrid");
@@ -780,34 +555,8 @@
         wrap.href = demo.demoUrl || "#";
         wrap.target = "_blank";
         wrap.rel = "noopener noreferrer";
-        wrap.setAttribute("aria-label", `Open Demo ${demo.number}: ${demo.title}`);
-
         wrap.appendChild(el("span", "demo-num-badge", demo.number || "01"));
         wrap.appendChild(el("span", "demo-cat-badge", demo.categoryLabel || demo.category || "Theme"));
-
-        if (demo.previewVideo) {
-          const vid = document.createElement("video");
-          vid.src = demo.previewVideo;
-          vid.autoplay = true;
-          vid.muted = true;
-          vid.loop = true;
-          vid.playsInline = true;
-          vid.setAttribute("playsinline", "");
-          vid.setAttribute("muted", "");
-          vid.preload = "metadata";
-          if (demo.previewImage) vid.poster = demo.previewImage;
-          wrap.appendChild(vid);
-          return wrap;
-        }
-
-        if (demo.previewImage) {
-          const img = document.createElement("img");
-          img.src = demo.previewImage;
-          img.alt = demo.title || "Wedding invitation preview";
-          img.loading = "lazy";
-          wrap.appendChild(img);
-          return wrap;
-        }
 
         const phone = el("div", `mini-phone ${demo.themeClass || "theme-muslim-white"}`);
         phone.appendChild(el("span", "mini-phone-notch"));
@@ -838,24 +587,6 @@
           ? DEMOS
           : DEMOS.filter((d) => String(d.category).toLowerCase() === activeCategory);
 
-        if (!items.length) {
-          const empty = el("div", "empty-state");
-          const catName = (CATEGORIES.find((c) => c.id === activeCategory) || {}).label || "This";
-          empty.appendChild(el("h3", "", `${catName} Theme Demos Coming Soon`));
-          empty.appendChild(
-            el("p", "", "ഈ കാറ്റഗറിയിലെ ഡെമോ ഉടൻ ഇവിടെ ചേർക്കും. കസ്റ്റം തീം ഓർഡർ ചെയ്യാൻ WhatsApp-ൽ മെസ്സേജ് അയക്കാം.")
-          );
-          const wa = el("a", "btn btn-wa", "Request Custom Theme on WhatsApp");
-          wa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-            `Hi Zeyxd Editz Studio, I would like to request a custom ${catName} Wedding Digital Invitation.`
-          )}`;
-          wa.target = "_blank";
-          wa.rel = "noopener noreferrer";
-          empty.appendChild(wa);
-          demosGrid.appendChild(empty);
-          return;
-        }
-
         items.forEach((demo) => {
           const card = el("article", "demo-card sharp-panel");
           card.appendChild(buildPreviewMedia(demo));
@@ -864,7 +595,6 @@
           const top = el("div", "");
           top.appendChild(el("h2", "demo-title", `${demo.number}. ${demo.title}`));
           top.appendChild(el("p", "demo-desc", demo.subtitle || ""));
-
           if (Array.isArray(demo.tags) && demo.tags.length) {
             const tagsWrap = el("div", "feature-tags");
             demo.tags.forEach((t) => tagsWrap.appendChild(el("span", "feature-tag", t)));
@@ -896,7 +626,7 @@
           const slot = el("div", "slot-card");
           slot.appendChild(el("span", "slot-num", `#${nextNum}+`));
           slot.appendChild(el("h3", "", "More Themes Coming Soon"));
-          slot.appendChild(el("p", "", "ക്രിസ്ത്യൻ, ഹിന്ദു, പുതിയ മുസ്ലിം സ്റ്റൈൽ ഇൻവിറ്റേഷനുകൾ ഉടൻ ഇവിടെ അപ്ഡേറ്റ് ചെയ്യുന്നതാണ്."));
+          slot.appendChild(el("p", "", "ക്രിസ്ത്യൻ, പുതിയ മുസ്ലിം സ്റ്റൈൽ ഇൻവിറ്റേഷനുകൾ ഉടൻ ഇവിടെ അപ്ഡേറ്റ് ചെയ്യുന്നതാണ്."));
           const reqBtn = el("a", "btn btn-ghost", "Request Custom Design");
           reqBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
             "Hi Zeyxd Editz Studio, I need a custom Wedding Digital Invitation theme."
