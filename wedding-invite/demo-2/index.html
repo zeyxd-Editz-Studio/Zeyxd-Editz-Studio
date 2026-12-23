@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--m:#6d0f23;--d:#3f0713;--g:#e3bd6f;--c:#fff4e4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--d);color:var(--c);font:500 19px/1.6 'Cormorant Garamond',serif;text-align:center}
+main{max-width:480px;margin:auto;background:var(--m);overflow:hidden}
+section{padding:52px 24px;border-bottom:1px solid #e3bd6f55}
+h1,h2{font-family:'Great Vibes',cursive;color:var(--g);font-weight:400;line-height:1.3}
+h1{font-size:54px}h2{font-size:38px;margin-bottom:18px}
+a.btn,button.btn,input,textarea{font:700 18px 'Cormorant Garamond',serif;border-radius:30px;padding:11px 22px;border:1px solid var(--g)}
+.btn{background:var(--g);color:var(--d);display:inline-block;text-decoration:none;cursor:pointer}
+input,textarea{width:100%;margin-bottom:10px;background:var(--c);color:var(--d);border-radius:14px}
+#curtain{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:visibility 0s 2.3s}
+#curtain i{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#4d0817 0,#8e1a31 24px,#4d0817 48px);transition:transform 2.2s ease-in-out;box-shadow:0 0 30px #000}
+#curtain i:first-child{left:0}#curtain i:nth-child(2){right:0}
+#curtain div{position:relative;background:var(--d);border:2px solid var(--g);border-radius:200px 200px 16px 16px;padding:50px 34px 28px;transition:opacity .5s}
+#curtain.open{visibility:hidden}
+.open i:first-child{transform:translateX(-101%)}.open i:nth-child(2){transform:translateX(101%)}.open div{opacity:0}
+#hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.arch{width:100%;aspect-ratio:3/4;border:3px solid var(--g);border-radius:250px 250px 12px 12px;overflow:hidden;background:var(--d);display:flex;align-items:center;justify-content:center;margin:20px 0}
+.arch video{width:100%;height:100%;object-fit:cover}
+.fam{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+h3{color:var(--g)}
+#stack{position:relative;width:78%;aspect-ratio:3/4;margin:auto;cursor:pointer}
+#stack figure{position:absolute;inset:0;background:var(--c);padding:10px 10px 36px;box-shadow:0 8px 20px #0007;transition:.4s;color:var(--d)}
+#stack img{width:100%;height:100%;object-fit:cover;background:#c99}
+#scratch{position:relative;width:260px;height:130px;margin:auto;border:2px solid var(--g);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:var(--c);color:var(--m);font-size:28px;font-weight:700}
+canvas{position:absolute;inset:0;touch-action:none;cursor:pointer}
+#count{display:flex;justify-content:center;gap:10px}
+#count div{border:1px solid var(--g);border-radius:12px;width:72px;padding:8px 0;font-size:14px}
+#count b{display:block;font-size:30px;color:var(--g)}
+#music{position:fixed;right:14px;bottom:18px;z-index:8;width:48px;height:48px;border-radius:50%;font-size:22px}
+.petal{position:fixed;top:-20px;width:11px;height:15px;background:#e8a0a8;border-radius:100% 0;pointer-events:none;animation:fall 9s linear infinite;z-index:7}
+@keyframes fall{to{transform:translate(60px,105vh) rotate(500deg)}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}}
+
+/* pattern */
+main,#curtain div{background:var(--m) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%23e3bd6f' stroke-opacity='.22'%3E%3Cpath d='M30 0Q35 25 60 30Q35 35 30 60Q25 35 0 30Q25 25 30 0Z'/%3E%3Ccircle cx='30' cy='30' r='5'/%3E%3Ccircle cx='0' cy='0' r='9'/%3E%3Ccircle cx='60' cy='0' r='9'/%3E%3Ccircle cx='0' cy='60' r='9'/%3E%3Ccircle cx='60' cy='60' r='9'/%3E%3C/svg%3E")}
+/* curtain shine */
+#curtain i::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ffe9a8 1.5px,transparent 2.5px) 0 0/37px 43px,radial-gradient(circle,#fff 1px,transparent 2px) 19px 23px/53px 61px;animation:twinkle 1.2s ease-in-out infinite alternate}
+#curtain i{border-bottom:12px solid var(--g)}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+.arch{position:relative}.arch p{position:absolute}.arch video{position:relative;transform:scale(1.18)}
+/* drape opening */
+#curtain i:nth-child(2){scale:-1 1}
+#curtain i{transition:none;clip-path:polygon(0 0,100% 0%,100% 20%,100% 40%,100% 60%,100% 80%,100% 100%,0 100%)}
+#curtain.open{transition:visibility 0s 3.4s}
+#curtain.open i{transform:none}
+.wish{background:var(--c);color:var(--d);border-radius:14px;padding:10px 16px;margin-top:10px;text-align:left;overflow-wrap:anywhere}
+.wish b{display:inline-block;min-width:110px;color:var(--m);font-size:21px}
+.wish b::after{content:"";display:block;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' fill='none' stroke='%23b8893c' stroke-width='1'%3E%3Cpath d='M2 6Q16 0 30 6T52 6M118 6Q104 0 90 6T68 6'/%3E%3Cpath d='M60 2Q61 5 66 6Q61 7 60 10Q59 7 54 6Q59 5 60 2Z' fill='%23b8893c'/%3E%3C/svg%3E") center/contain no-repeat}
+</style>
+</head>
+<body>
+<div id="curtain" role="button" tabindex="0"><i></i><i></i><div><h2 class="names"></h2><p>You are invited</p><span class="btn">Open invitation</span></div></div>
+
+<main>
+<section id="hero">
+  <p>We are getting married</p>
+  <h1 class="names"></h1>
+  <div class="arch">
+<video id="video" src="dance.mp4" muted playsinline preload="auto"></video></div>
+  <p>Scroll down ↓</p>
+</section>
+
+<section>
+  <h2>With the blessings of our families</h2>
+  <div class="fam"><div><h3 id="gName"></h3><p id="gFam"></p></div><div><h3 id="bName"></h3><p id="bFam"></p></div></div>
+</section>
+
+<section><h2>Our moments</h2><div id="stack"></div><p style="margin-top:18px">Tap the photo</p></section>
+
+<section><h2>Scratch to see the date</h2><div id="scratch"><span id="date"></span><small id="time"></small><canvas width="260" height="130"></canvas></div></section>
+
+<section><h2>Counting the days</h2><div id="count"></div></section>
+
+<section><h2>Venue</h2><h3 id="venue"></h3><p id="address"></p><br><a class="btn" id="map" target="_blank" rel="noopener">Open in Google Maps</a></section>
+
+<section>
+  <h2>Programme</h2>
+  <div id="plan"></div><br>
+  <button class="btn" id="cal">Add to calendar</button>
+</section>
+
+<section>
+  <h2>Send your wishes</h2>
+  <input id="wName" placeholder="Your name">
+  <textarea id="wText" rows="3" placeholder="Your wishes"></textarea>
+  <button class="btn" id="send">Send wishes</button>
+  <p id="status" role="status"></p>
+  <div id="list"></div>
+</section>
+
+<section>
+  <h2>Keep our invitation</h2>
+  <a class="btn" href="card.jpg" download="wedding-card.jpg">Download card</a>
+</section>
+</main>
+<button class="btn" id="music" aria-label="Music on or off">♪</button>
+<audio id="song" src="song.mp3" loop></audio>
+
+<script>
+// ▼▼▼▼▼ ഇവിടെ മുതൽ മാറ്റാം ▼▼▼▼▼
+const W = {
+  // വരനും വധുവും
+  groom: "Arjun",
+  bride: "Anjali",
+  // കുടുംബാംഗങ്ങൾ (<br> = പുതിയ വരി)
+  groomFamily: "Son of<br>Mr. Ramesh &<br>Mrs. Latha<br>Brother: Akhil",
+  brideFamily: "Daughter of<br>Mr. Suresh &<br>Mrs. Bindu<br>Sister: Anu",
+  // തീയതിയും സമയവും (when = കൗണ്ട്ഡൗണിന്: വർഷം-മാസം-ദിവസം T മണിക്കൂർ)
+  when: "2027-04-18T10:30:00+05:30",
+  dateText: "18 April 2027",
+  timeText: "10:30 AM",
+  // സ്ഥലം
+  venue: "Auditorium name",
+  address: "Place, District",
+  mapLink: "https://maps.google.com",
+  // എല്ലാവരുടെയും ആശംസകൾ കാണാൻ Firebase database URL (ഇല്ലെങ്കിൽ ഒഴിച്ചിടുക)
+  wishesDB: "",
+  // ഓരോ ക്ലയൻ്റിനും വേറെ പേര് (ഇംഗ്ലീഷ്, സ്പേസ് ഇല്ലാതെ)
+  wishId: "arjun-anjali",
+  // പ്രോഗ്രാം
+  plan: [
+    ["9:30 AM", "Welcoming guests"],
+    ["10:30 AM", "Wedding ceremony"],
+    ["12:00 PM", "Sadya"]
+  ],
+  // ഫയലുകളുടെ പേര്
+  photos: ["photo1.jpg", "photo2.jpg", "photo3.jpg"],
+  video: "dance.mp4",
+  song: "song.mp3",
+  card: "card.jpg"
+};
+// ▲▲▲▲▲ ഇവിടെ വരെ മാത്രം. താഴെ ഒന്നും മാറ്റരുത് ▲▲▲▲▲
+const $ = id => document.getElementById(id);
+document.querySelectorAll('.names').forEach(e => e.textContent = W.groom + " & " + W.bride);
+$('gName').textContent = W.groom; $('bName').textContent = W.bride;
+$('gFam').innerHTML = W.groomFamily; $('bFam').innerHTML = W.brideFamily;
+$('date').textContent = W.dateText; $('time').textContent = W.timeText;
+$('venue').textContent = W.venue; $('address').textContent = W.address;
+$('map').href = W.mapLink;
+
+// Files
+$('video').src = W.video;
+$('song').src = W.song;
+document.querySelector('a[download]').href = W.card;
+document.title = W.groom + " & " + W.bride;
+
+// Curtain, video, song
+const song = $('song');
+function drape() {
+  const panels = document.querySelectorAll('#curtain i'), start = performance.now();
+  (function frame(now) {
+    const t = Math.min(1, Math.max(0, now - start) / 3400);
+    const pts = ['0 0'];
+    for (let j = 0; j <= 30; j++) {
+      const y = j / 30;
+      let k = Math.min(1, Math.max(0, (t - 0.4 * (1 - y * y)) / 0.6));
+      k = k * k * (3 - 2 * k);           // ease in and out
+      pts.push(`${100 * (1 - k)}% ${100 * y}%`);
+    }
+    pts.push('0 100%');
+    panels.forEach(el => el.style.clipPath = `polygon(${pts})`);
+    if (t < 1) requestAnimationFrame(frame);
+  })(start);
+}
+let opened = false;
+function open_() {
+  if (opened) return;
+  opened = true;
+  drape();
+  $('curtain').classList.add('open');
+  song.play().catch(() => {});
+  $('video')?.play().catch(() => {});
+}
+$('curtain').onclick = open_;
+$('curtain').onkeydown = e => { if (e.key === 'Enter') open_(); };
+$('music').onclick = () => song.paused ? song.play().catch(() => {}) : song.pause();
+
+// Photo stack
+const order = W.photos.map((src, i) => {
+  const f = document.createElement('figure');
+  f.innerHTML = `<img src="${src}" alt="Photo ${i + 1}">`;
+  $('stack').appendChild(f);
+  return f;
+});
+const tilt = ['0deg', '5deg', '-5deg'];
+function arrange() {
+  order.forEach((f, i) => {
+    f.style.zIndex = order.length - i;
+    f.style.transform = `rotate(${tilt[i % 3]})`;
+    f.style.opacity = 1;
+  });
+}
+arrange();
+let busy = false;
+$('stack').onclick = () => {
+  if (busy) return;
+  busy = true;
+  order[0].style.transform = 'translateX(120%) rotate(18deg)';
+  order[0].style.opacity = 0;
+  setTimeout(() => { order.push(order.shift()); arrange(); busy = false; }, 400);
+};
+
+// Scratch card
+const cv = document.querySelector('canvas'), x = cv.getContext('2d');
+x.fillStyle = '#c99a45'; x.fillRect(0, 0, 260, 130);
+x.fillStyle = '#3f0713'; x.font = 'bold 22px serif'; x.textAlign = 'center';
+x.fillText('✨ Scratch here ✨', 130, 72);
+x.globalCompositeOperation = 'destination-out';
+function scratch(e) {
+  if (e.type === 'pointermove' && !e.buttons) return;
+  const r = cv.getBoundingClientRect();
+  x.beginPath();
+  x.arc((e.clientX - r.left) * 260 / r.width, (e.clientY - r.top) * 130 / r.height, 20, 0, 7);
+  x.fill();
+}
+cv.onpointerdown = cv.onpointermove = scratch;
+
+// Countdown
+function tick() {
+  const s = Math.max(0, Math.floor((new Date(W.when) - Date.now()) / 1000));
+  const parts = { Days: s / 86400, Hours: s / 3600 % 24, Mins: s / 60 % 60, Secs: s % 60 };
+  $('count').innerHTML = Object.entries(parts).map(([k, v]) => `<div><b>${Math.floor(v)}</b>${k}</div>`).join('');
+}
+tick(); setInterval(tick, 1000);
+
+// Wishes
+const url = W.wishesDB && `${W.wishesDB.replace(/\/$/, '')}/wishes/${W.wishId}.json`;
+const key = 'wishes4-' + W.wishId;
+function show(w) {
+  const box = document.createElement('div'), n = document.createElement('b'), t = document.createElement('p');
+  box.className = 'wish';
+  n.textContent = w.name;
+  t.textContent = w.text;
+  box.append(n, t);
+  $('list').prepend(box);
+}
+function saved() {
+  try { return JSON.parse(localStorage.getItem(key)) || []; } catch { return []; }
+}
+if (url) {
+  fetch(url).then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(d => Object.values(d || {}).forEach(show))
+    .catch(() => $('status').textContent = 'Could not load wishes.');
+} else saved().forEach(show);
+
+$('send').onclick = async () => {
+  const w = { name: $('wName').value.trim(), text: $('wText').value.trim() };
+  if (!w.name || !w.text) { $('status').textContent = 'Please write your name and wishes.'; return; }
+  $('send').disabled = true;
+  try {
+    if (url) {
+      const r = await fetch(url, { method: 'POST', body: JSON.stringify(w) });
+      if (!r.ok) throw 0;
+    } else {
+      try { localStorage.setItem(key, JSON.stringify([...saved(), w])); } catch {}
+    }
+    show(w);
+    $('wText').value = '';
+    $('status').textContent = 'Thank you for your wishes!';
+  } catch {
+    $('status').textContent = 'Could not send. Please try again.';
+  }
+  $('send').disabled = false;
+};
+
+// Programme
+const plan = W.plan;
+$('plan').innerHTML = plan.map(([t, n]) => `<p><b>${t}</b><br>${n}</p>`).join('');
+
+// Add to calendar
+$('cal').onclick = () => {
+  const stamp = new Date(W.when).toISOString().replace(/[-:]|\.\d{3}/g, '');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//invite//EN', 'BEGIN:VEVENT', 'UID:wedding@invite', 'DTSTAMP:' + stamp, 'DTSTART:' + stamp, 'DURATION:PT3H', `SUMMARY:${W.groom} & ${W.bride} Wedding`, `LOCATION:${W.venue}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = 'wedding.ics';
+  a.click();
+};
+
+// Falling petals
+for (let i = 0; i < 12; i++) {
+  const p = document.createElement('span');
+  p.className = 'petal';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDelay = -Math.random() * 9 + 's';
+  document.body.appendChild(p);
+}
+</script>
+</body>
+</html>
