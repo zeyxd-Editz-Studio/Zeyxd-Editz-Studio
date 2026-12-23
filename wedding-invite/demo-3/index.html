@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Wedding Passport — Christian Digital Invitation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Cormorant Garamond, Playfair Display, Great Vibes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --paper-bg: #fdfbf7;
+            --paper-cream: #f7f2e7;
+            --gold-light: #e5cc93;
+            --gold-main: #c5a059;
+            --gold-dark: #997128;
+            --ink-dark: #2c241b;
+            --ink-muted: #6e5f4b;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at 50% 30%, #e9e2d5 0%, #cfc4b0 55%, #b5a790 100%);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: var(--ink-dark);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-script { font-family: 'Great Vibes', cursive; }
+
+        /* Foil Text Effect */
+        .gold-foil-text {
+            background: linear-gradient(135deg, #8a641d 0%, #c5a059 25%, #f0da9d 50%, #b38938 75%, #8a641d 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0px 1px 1px rgba(255,255,255,0.4);
+        }
+
+        /* Subtle Linen / Leather Texture for Passport Cover & Pages */
+        .cover-texture {
+            background-color: #fcfaf5;
+            background-image:
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E"),
+                repeating-linear-gradient(0deg, rgba(166, 124, 55, 0.015) 0px, rgba(166, 124, 55, 0.015) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(90deg, rgba(166, 124, 55, 0.015) 0px, rgba(166, 124, 55, 0.015) 1px, transparent 1px, transparent 3px),
+                linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(244,238,225,0.72) 100%);
+            background-size: 180px 180px, 4px 4px, 4px 4px, 100% 100%;
+        }
+
+        /* Distinct Warm Vintage Parchment & Crosshatch Texture for Inner Pages */
+        .page-texture {
+            background-color: #f3ead6;
+            background-image:
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='parchmentNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23parchmentNoise)' opacity='0.14'/%3E%3C/svg%3E"),
+                repeating-linear-gradient(45deg, rgba(153, 113, 40, 0.035) 0px, rgba(153, 113, 40, 0.035) 1px, transparent 1px, transparent 5px),
+                repeating-linear-gradient(-45deg, rgba(153, 113, 40, 0.025) 0px, rgba(153, 113, 40, 0.025) 1px, transparent 1px, transparent 7px),
+                radial-gradient(ellipse at center, rgba(255, 250, 240, 0.55) 0%, rgba(232, 218, 190, 0.6) 100%),
+                linear-gradient(to right, rgba(138, 100, 29, 0.22) 0%, rgba(243, 234, 214, 0) 7%, rgba(243, 234, 214, 0) 94%, rgba(138, 100, 29, 0.1) 100%);
+            background-size: 220px 220px, 8px 8px, 10px 10px, 100% 100%, 100% 100%;
+        }
+
+        /* Entrance Animation: Spin in from left corner to center */
+        @keyframes passportEntrance {
+            0% {
+                opacity: 0;
+                transform: translate(-55vw, 18vh) rotate(-28deg) scale(0.42);
+            }
+            65% {
+                opacity: 1;
+                transform: translate(10px, -6px) rotate(3deg) scale(1.01);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+        }
+
+        .passport-entrance {
+            animation: passportEntrance 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* 3D Passport Scene */
+        .passport-scene {
+            perspective: 2200px;
+            width: 100%;
+            max-width: 420px;
+            height: 650px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        /* Compact, readable sizing on mobile phones */
+        @media (max-width: 480px) {
+            .passport-scene {
+                max-width: 84vw;
+                height: 70vh;
+                min-height: 510px;
+                max-height: 600px;
+            }
+        }
+
+        .passport-book {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow:
+                0 25px 50px -12px rgba(44, 36, 27, 0.35),
+                -6px 0 18px rgba(44, 36, 27, 0.18),
+                0 0 0 1px rgba(197, 160, 89, 0.35);
+            border-radius: 6px 18px 18px 6px;
+        }
+
+        /* Spine highlight */
+        .passport-book::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 14px;
+            background: linear-gradient(to right, #d6ccb8 0%, #f5efe4 40%, #c5a059 85%, #a67c37 100%);
+            border-radius: 6px 0 0 6px;
+            z-index: 100;
+            pointer-events: none;
+            box-shadow: inset -2px 0 4px rgba(0,0,0,0.15);
+        }
+
+        /* Individual Sheet */
+        .sheet {
+            position: absolute;
+            inset: 0;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            transition: transform 1.05s cubic-bezier(0.32, 0.72, 0.28, 1), box-shadow 1.05s ease;
+            border-radius: 4px 16px 16px 4px;
+            will-change: transform;
+        }
+
+        /* Realistic curved bend while flipping */
+        .sheet.flipping {
+            box-shadow: 12px 0 28px rgba(44, 36, 27, 0.22);
+        }
+
+        .sheet.flipped {
+            transform: rotateY(-178deg) skewY(0deg);
+            box-shadow: none;
+        }
+
+        .sheet-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 4px 16px 16px 4px;
+            overflow: hidden;
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            transform: translateZ(0.5px);
+        }
+
+        .sheet-front {
+            z-index: 2;
+        }
+
+        .sheet-back {
+            transform: rotateY(180deg) translateZ(0.5px);
+            background: linear-gradient(135deg, #f3ecdd 0%, #e9dfcb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            border-radius: 16px 4px 4px 16px;
+        }
+
+        /* Soft page-curl shadow during flip */
+        @keyframes pageCurve {
+            0% { transform: rotateY(0deg) skewY(0deg); }
+            50% { transform: rotateY(-89deg) skewY(-3.5deg) scaleX(0.97); }
+            100% { transform: rotateY(-178deg) skewY(0deg); }
+        }
+        @keyframes pageCurveBack {
+            0% { transform: rotateY(-178deg) skewY(0deg); }
+            50% { transform: rotateY(-89deg) skewY(-3.5deg) scaleX(0.97); }
+            100% { transform: rotateY(0deg) skewY(0deg); }
+        }
+        .sheet.curling-forward {
+            animation: pageCurve 0.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+        }
+        .sheet.curling-back {
+            animation: pageCurveBack 0.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+        }
+        @keyframes pageCurveBack {
+            0% { transform: rotateY(-178deg) skewY(0deg); }
+            45% { transform: rotateY(-95deg) skewY(-4deg) scaleX(0.96); }
+            100% { transform: rotateY(0deg) skewY(0deg); }
+        }
+        .sheet.curling-forward {
+            animation: pageCurve 1.05s cubic-bezier(0.32, 0.72, 0.28, 1) forwards;
+        }
+        .sheet.curling-back {
+            animation: pageCurveBack 1.05s cubic-bezier(0.32, 0.72, 0.28, 1) forwards;
+        }
+
+        /* Inner scrollable area for content-rich pages */
+        .page-scroll {
+            height: 100%;
+            overflow-y: auto;
+            padding: 20px 20px 24px 28px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(197,160,89,0.5) transparent;
+        }
+
+        .page-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .page-scroll::-webkit-scrollbar-thumb {
+            background: rgba(197, 160, 89, 0.5);
+            border-radius: 4px;
+        }
+
+        /* Passport decorative border */
+        .gold-border-frame {
+            border: 1.5px solid rgba(197, 160, 89, 0.7);
+            outline: 1px solid rgba(197, 160, 89, 0.3);
+            outline-offset: -5px;
+            border-radius: 4px 14px 14px 4px;
+        }
+
+        /* Visa stamp style */
+        .visa-stamp {
+            border: 2px dashed rgba(166, 124, 55, 0.55);
+            border-radius: 9999px;
+            color: rgba(140, 100, 35, 0.65);
+            transform: rotate(-10deg);
+            pointer-events: none;
+        }
+
+        /* MRZ (Machine Readable Zone) style */
+        .mrz-text {
+            font-family: 'Courier New', monospace;
+            font-size: 9px;
+            letter-spacing: 1.4px;
+            color: rgba(110, 95, 75, 0.75);
+            line-height: 1.3;
+        }
+
+        /* Photo frame upload overlay */
+        .photo-frame {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .photo-frame:hover .photo-overlay {
+            opacity: 1;
+        }
+        .photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(44, 36, 27, 0.45);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            font-size: 11px;
+        }
+
+        /* Spinning vinyl animation */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spinning {
+            animation: spin-slow 4s linear infinite;
+        }
+
+        /* Subtle bounce cue */
+        @keyframes pulse-gentle {
+            0%, 100% { opacity: 0.65; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-3px); }
+        }
+        .animate-cue {
+            animation: pulse-gentle 2.2s ease-in-out infinite;
+        }
+
+        /* Polaroid */
+        .polaroid {
+            background: #fff;
+            padding: 6px 6px 18px 6px;
+            box-shadow: 0 4px 12px rgba(44, 36, 27, 0.14);
+            border: 1px solid rgba(197, 160, 89, 0.35);
+            transition: transform 0.25s ease;
+        }
+        .polaroid:hover {
+            transform: scale(1.04) rotate(0deg) !important;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="py-4 px-2 sm:py-6">
+
+    <!-- Floating Music Control Bar -->
+    <div class="fixed top-3 right-3 z-[200] flex items-center gap-2">
+        <button id="openSongModalBtn" title="Customize Song"
+            class="bg-[#fdfbf7]/90 backdrop-blur border border-[#c5a059] text-[#8a641d] px-3 py-2 rounded-full shadow-md hover:bg-[#f5ebd6] transition flex items-center gap-1.5 text-xs font-cinzel font-semibold">
+    <!-- Floating Minimal Music Control Button -->
+    <div class="fixed top-3 right-3 z-[200] flex items-center">
+        <input type="file" id="audioFileInput" accept="audio/*" class="hidden">
+        <button id="musicToggleBtn" title="Play / Pause Music"
+            class="w-11 h-11 rounded-full bg-gradient-to-br from-[#d9ba74] via-[#c5a059] to-[#997128] text-white shadow-lg border border-[#f0da9d] flex items-center justify-center hover:scale-105 active:scale-95 transition">
+            <i id="musicIcon" class="fa-solid fa-music text-sm"></i>
+        </button>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="bgAudio" loop autoplay preload="auto"></audio>
+
+    <!-- Hidden File Inputs for Photo Customization -->
+    <input type="file" id="photoUploadInput" accept="image/*" class="hidden">
+
+    <!-- Main Passport Scene -->
+    <main class="w-full flex flex-col items-center justify-center">
+        <div class="passport-scene passport-entrance" id="passportScene">
+            <div class="passport-book" id="passportBook">
+
+                <!-- ========================================== -->
+                <!-- SHEET 0: FRONT COVER (Gold Cross Emblem)   -->
+                <!-- ========================================== -->
+                <div class="sheet" data-sheet="0" style="z-index: 10;">
+                    <div class="sheet-face sheet-front cover-texture flex flex-col justify-between p-6 pl-9">
+                        <div class="gold-border-frame w-full h-full flex flex-col items-center justify-between py-8 px-4 text-center relative overflow-hidden">
+
+                            <!-- Corner flourishes -->
+                            <div class="absolute top-2 left-2 text-[#c5a059]/60 text-lg">❖</div>
+                            <div class="absolute top-2 right-2 text-[#c5a059]/60 text-lg">❖</div>
+                            <div class="absolute bottom-2 left-2 text-[#c5a059]/60 text-lg">❖</div>
+                            <div class="absolute bottom-2 right-2 text-[#c5a059]/60 text-lg">❖</div>
+
+                            <!-- Header -->
+                            <div class="mt-2">
+                                <p class="font-cinzel text-[10px] tracking-[0.35em] text-[#997128] uppercase mb-1">Holy Matrimony</p>
+                                <h1 class="font-cinzel text-2xl sm:text-3xl font-bold tracking-[0.22em] gold-foil-text">
+                                    WEDDING<br>PASSPORT
+                                </h1>
+                                <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#c5a059] to-transparent mx-auto mt-3"></div>
+                            </div>
+
+                            <!-- Center Christian Cross Emblem (SVG) -->
+                            <div class="my-4 relative flex items-center justify-center">
+                                <svg class="w-44 h-44 sm:w-48 sm:h-48 drop-shadow-sm" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#8a641d"/>
+                                            <stop offset="30%" stop-color="#d4b16a"/>
+                                            <stop offset="55%" stop-color="#f2dfa6"/>
+                                            <stop offset="80%" stop-color="#b38938"/>
+                                            <stop offset="100%" stop-color="#7c5616"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Outer wreath rings -->
+                                    <circle cx="100" cy="100" r="82" stroke="url(#goldGrad)" stroke-width="1" stroke-dasharray="3 4"/>
+                                    <circle cx="100" cy="100" r="74" stroke="url(#goldGrad)" stroke-width="1.5"/>
+
+                                    <!-- Left & Right Laurel Leaves -->
+                                    <path d="M52 146 C36 125 32 95 44 68 C50 82 48 112 52 146 Z" fill="none" stroke="url(#goldGrad)" stroke-width="1.2"/>
+                                    <path d="M148 146 C164 125 168 95 156 68 C150 82 152 112 148 146 Z" fill="none" stroke="url(#goldGrad)" stroke-width="1.2"/>
+                                    <circle cx="42" cy="100" r="3" fill="url(#goldGrad)"/>
+                                    <circle cx="46" cy="83" r="2.8" fill="url(#goldGrad)"/>
+                                    <circle cx="46" cy="117" r="2.8" fill="url(#goldGrad)"/>
+                                    <circle cx="56" cy="133" r="2.5" fill="url(#goldGrad)"/>
+                                    <circle cx="158" cy="100" r="3" fill="url(#goldGrad)"/>
+                                    <circle cx="154" cy="83" r="2.8" fill="url(#goldGrad)"/>
+                                    <circle cx="154" cy="117" r="2.8" fill="url(#goldGrad)"/>
+                                    <circle cx="144" cy="133" r="2.5" fill="url(#goldGrad)"/>
+
+                                    <!-- Radiant Rays behind Cross -->
+                                    <g stroke="url(#goldGrad)" stroke-width="1" opacity="0.7">
+                                        <line x1="100" y1="84" x2="72" y2="56"/>
+                                        <line x1="100" y1="84" x2="128" y2="56"/>
+                                        <line x1="100" y1="84" x2="72" y2="112"/>
+                                        <line x1="100" y1="84" x2="128" y2="112"/>
+                                    </g>
+
+                                    <!-- Ornate Christian Cross -->
+                                    <path d="M95 40 H105 V79 H138 V89 H105 V150 H95 V89 H62 V79 H95 Z"
+                                          fill="url(#goldGrad)" stroke="#7c5616" stroke-width="0.6"/>
+                                    <!-- Cross inner bevel line -->
+                                    <path d="M100 45 V145 M67 84 H133" stroke="#fdfbf7" stroke-width="1.2" opacity="0.65"/>
+                                    <!-- Cross center diamond -->
+                                    <polygon points="100,77 107,84 100,91 93,84" fill="#fdfbf7" stroke="url(#goldGrad)" stroke-width="1.2"/>
+                                    <!-- Cross end caps -->
+                                    <circle cx="100" cy="40" r="3.5" fill="url(#goldGrad)"/>
+                                    <circle cx="62" cy="84" r="3.5" fill="url(#goldGrad)"/>
+                                    <circle cx="138" cy="84" r="3.5" fill="url(#goldGrad)"/>
+                                    <circle cx="100" cy="150" r="4" fill="url(#goldGrad)"/>
+                                </svg>
+                            </div>
+
+                            <!-- Monogram & Names -->
+                            <div class="mb-2">
+                                <div id="coverMonogram" class="font-cinzel text-3xl font-bold tracking-[0.25em] gold-foil-text mb-1">
+                                    J &amp; M
+                                </div>
+                                <h2 id="coverCoupleNames" class="font-playfair italic text-2xl text-[#3b2f22] font-semibold tracking-wide">
+                                    Joseph &amp; Maria
+                                </h2>
+                                <p id="coverDateText" class="font-cinzel text-[11px] tracking-[0.22em] text-[#8a641d] mt-1.5 uppercase">
+                                    February 14, 2027
+                                </p>
+
+                                <!-- Open Cue -->
+                                <div class="mt-5 animate-cue text-[#997128] text-xs font-cinzel tracking-[0.18em] flex items-center justify-center gap-2 cursor-pointer" onclick="nextPage()">
+                                    <span>Scroll or Tap to Open</span>
+                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </div>
+                            </div>
+
+                            <!-- Passport e-chip icon -->
+                            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-50">
+                                <div class="w-7 h-4 border border-[#a67c37] rounded-sm flex items-center justify-center">
+                                    <div class="w-2 h-2 border border-[#a67c37] rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sheet-face sheet-back">
+                        <div class="text-center opacity-40">
+                            <i class="fa-solid fa-cross text-3xl text-[#a67c37] mb-3"></i>
+                            <p class="font-playfair italic text-sm text-[#6e5f4b]">"Love is patient, love is kind."<br>— 1 Corinthians 13:4</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================================================== -->
+                <!-- SHEET 1: PAGE 1 - COUPLE PROFILE, FIRST MEET & TIMER -->
+                <!-- ==================================================== -->
+                <div class="sheet" data-sheet="1" style="z-index: 9;">
+                    <div class="sheet-face sheet-front page-texture">
+                        <div class="page-scroll relative flex flex-col justify-between">
+                            <!-- Faint Background Stamp -->
+                            <div class="visa-stamp absolute top-6 right-5 px-3 py-1 text-[9px] font-cinzel font-bold uppercase">
+                                Blessed Union<br>2027
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between border-b border-[#c5a059]/50 pb-1.5 mb-3">
+                                    <span class="font-cinzel text-[10px] tracking-[0.2em] text-[#997128] font-bold">PAGE 01 / PROFILE</span>
+                                    <span class="font-cinzel text-[10px] text-[#997128]">PASSPORT ID: JM-2027</span>
+                                </div>
+
+                                <!-- Centered Passport Size Couple Photo -->
+                                <div class="flex flex-col items-center mb-3">
+                                    <div class="photo-frame w-28 h-32 rounded border-2 border-[#c5a059] shadow-md bg-[#efe8d8] p-1" onclick="triggerPhotoUpload('couplePhoto')">
+                                        <img id="couplePhoto" src="couple-photo-1.jpg"
+                                             onerror="this.src='https://placehold.co/300x360/f3ece0/8a641d?text=Couple+Photo+1'"
+                                             alt="Couple Photo" class="w-full h-full object-cover rounded-sm">
+                                        <div class="photo-overlay rounded-sm">
+                                            <i class="fa-solid fa-camera mb-1"></i>
+                                            <span>Change Photo</span>
+                                        </div>
+                                    </div>
+                                    <h2 id="p1CoupleNames" class="font-playfair text-xl font-bold text-[#2c241b] mt-2">Joseph &amp; Maria</h2>
+                                    <p id="p1WeddingDate" class="font-cinzel text-[11px] tracking-[0.15em] text-[#997128] font-semibold">
+                                        Sunday, Feb 14, 2027 • 11:00 AM
+                                    </p>
+                                </div>
+
+                                <!-- Live Countdown Timer -->
+                                <div class="bg-[#f6efe0] border border-[#c5a059]/50 rounded-md p-2.5 mb-3 shadow-inner">
+                                    <p class="text-center font-cinzel text-[9px] tracking-[0.22em] text-[#8a641d] uppercase mb-1.5">Countdown To Our Forever</p>
+                                    <div class="grid grid-cols-4 gap-1.5 text-center" id="countdownGrid">
+                                        <div class="bg-[#fdfbf7] rounded border border-[#c5a059]/30 py-1.5">
+                                            <div id="cdDays" class="font-cinzel text-lg font-bold text-[#8a641d]">00</div>
+                                            <div class="text-[8px] uppercase tracking-wider text-[#6e5f4b]">Days</div>
+                                        </div>
+                                        <div class="bg-[#fdfbf7] rounded border border-[#c5a059]/30 py-1.5">
+                                            <div id="cdHours" class="font-cinzel text-lg font-bold text-[#8a641d]">00</div>
+                                            <div class="text-[8px] uppercase tracking-wider text-[#6e5f4b]">Hours</div>
+                                        </div>
+                                        <div class="bg-[#fdfbf7] rounded border border-[#c5a059]/30 py-1.5">
+                                            <div id="cdMins" class="font-cinzel text-lg font-bold text-[#8a641d]">00</div>
+                                            <div class="text-[8px] uppercase tracking-wider text-[#6e5f4b]">Mins</div>
+                                        </div>
+                                        <div class="bg-[#fdfbf7] rounded border border-[#c5a059]/30 py-1.5">
+                                            <div id="cdSecs" class="font-cinzel text-lg font-bold text-[#8a641d]">00</div>
+                                            <div class="text-[8px] uppercase tracking-wider text-[#6e5f4b]">Secs</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Passport Bio Details -->
+                                <div class="space-y-2 text-[13px] leading-snug">
+                                    <div class="border-l-2 border-[#c5a059] pl-2.5">
+                                        <span class="font-cinzel text-[9px] uppercase tracking-widest text-[#997128] block font-bold">How We Met / First Meet</span>
+                                        <p id="p1FirstMeet" class="text-[#3e3429]">
+                                            A warm coffee shop evening in Kochi turned into endless conversations, laughter, and a blessing we knew was meant to last forever.
+                                        </p>
+                                    </div>
+                                    <div class="border-l-2 border-[#c5a059] pl-2.5">
+                                        <span class="font-cinzel text-[9px] uppercase tracking-widest text-[#997128] block font-bold">The Proposal</span>
+                                        <p id="p1Proposal" class="text-[#3e3429]">
+                                            Under golden sunset skies overlooking the hills of Munnar, Joseph asked the question — and Maria said "Yes!"
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Bible Verse -->
+                                <div class="mt-3 text-center px-2 py-2 border-t border-b border-[#c5a059]/40">
+                                    <p id="p1Verse" class="font-playfair italic text-[12px] text-[#5c4b36]">
+                                        "Therefore what God has joined together, let no one separate."
+                                    </p>
+                                    <span id="p1VerseRef" class="font-cinzel text-[9px] tracking-[0.18em] text-[#997128] font-bold">— Mark 10:9</span>
+                                </div>
+                            </div>
+
+                            <!-- MRZ Footer -->
+                            <div class="mrz-text pt-2 text-center select-none">
+                                P&lt;INDJOSEPH&lt;&lt;MARIA&lt;&lt;FOREVER&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+                                20270214&lt;LOVE&lt;BLESSING&lt;CHRIST&lt;UNION&lt;01
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sheet-face sheet-back">
+                        <div class="text-center opacity-35">
+                            <p class="font-cinzel text-xs tracking-[0.2em] text-[#8a641d]">SECTION II</p>
+                            <p class="font-playfair italic text-lg text-[#5c4b36] mt-1">The Groom</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- SHEET 2: PAGE 2 - GROOM'S DETAILS          -->
+                <!-- ========================================== -->
+                <div class="sheet" data-sheet="2" style="z-index: 8;">
+                    <div class="sheet-face sheet-front page-texture">
+                        <div class="page-scroll relative flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-[#c5a059]/50 pb-1.5 mb-4">
+                                    <span class="font-cinzel text-[10px] tracking-[0.2em] text-[#997128] font-bold">PAGE 02 / GROOM</span>
+                                    <span class="font-cinzel text-[10px] text-[#997128]">TYPE: P</span>
+                                </div>
+
+                                <!-- Groom Photo & Basic Info -->
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div class="photo-frame w-28 h-36 flex-shrink-0 rounded border-2 border-[#c5a059] shadow-md bg-[#efe8d8] p-1" onclick="triggerPhotoUpload('groomPhoto')">
+                                        <img id="groomPhoto" src="groom-photo-1.jpg"
+                                             onerror="this.src='https://placehold.co/280x360/f3ece0/8a641d?text=Groom+Photo+1'"
+                                             alt="Groom Photo" class="w-full h-full object-cover rounded-sm">
+                                        <div class="photo-overlay rounded-sm">
+                                            <i class="fa-solid fa-camera mb-1"></i>
+                                            <span>Edit</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-cinzel text-[9px] tracking-[0.2em] text-[#997128] uppercase">The Groom</p>
+                                        <h2 id="groomFullName" class="font-playfair text-xl font-bold text-[#2c241b] leading-tight">Joseph Thomas</h2>
+                                        <p id="groomProfession" class="text-[13px] italic text-[#6e5f4b] mt-0.5">Software Architect</p>
+                                        <div class="mt-2 pt-2 border-t border-[#c5a059]/30">
+                                            <span class="font-cinzel text-[9px] uppercase tracking-wider text-[#997128] block">Parish</span>
+                                            <p id="groomParish" class="text-[12.5px] font-semibold text-[#3e3429]">St. Mary's Cathedral, Kottayam</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Family Details Card -->
+                                <div class="bg-[#f8f3e8] border border-[#c5a059]/50 rounded-md p-3.5 space-y-2.5 text-[13.5px]">
+                                    <h3 class="font-cinzel text-[10px] tracking-[0.22em] text-[#8a641d] font-bold uppercase border-b border-[#c5a059]/30 pb-1">
+                                        <i class="fa-solid fa-users mr-1.5"></i>Family Details
+                                    </h3>
+                                    <div>
+                                        <span class="font-cinzel text-[9px] uppercase tracking-wider text-[#997128] block">Father</span>
+                                        <p id="groomFather" class="font-semibold text-[#2c241b]">Mr. Thomas Mathew</p>
+                                    </div>
+                                    <div>
+                                        <span class="font-cinzel text-[9px] uppercase tracking-wider text-[#997128] block">Mother</span>
+                                        <p id="groomMother" class="font-semibold text-[#2c241b]">Mrs. Annamma Thomas</p>
+                                    </div>
+                                    <div>
+                                        <span class="font-cinzel text-[9px] uppercase tracking-wider text-[#997128] block">Siblings</span>
+                                        <p id="groomSiblings" class="text-[#3e3429]">Riya Thomas (Sister)</p>
+                                    </div>
+                                    <div>
+                                        <span class="font-cinzel text-[9px] uppercase tracking-wider text-[#997128] block">House Name &amp; Place</span>
+                                        <p id="groomAddress" class="text-[#3e3429]">Puthenpurackal House, Pala, Kottayam, Kerala</p>
+                                    </div>
+                                </div>
+
+                                <!-- Groom Quote -->
+                                <div class="mt-4 text-center px-3">
+                                    <p class="font-playfair italic text-[13px] text-[#6e5f4b]">
+                                        "In you, I found my home, my prayer answered, and my lifelong best friend."
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="mrz-text pt-2 text-center select-none">
+                                P&lt;INDTHOMAS&lt;&lt;JOSEPH&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+                                GROOM&lt;BLESSED&lt;FAMILY&lt;KOTTAYAM&lt;&lt;&lt;&lt;02
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sheet-face sheet-back">
+                        <div class="text-center opacity-35">
+                            <p class="font-cinzel text-xs tracking-[0.2em] text-[#8a641d]">SECTION III</p>
+                            <p class="font-playfair italic text-lg text-[#5c4b36] mt-1">The Bride</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- SHEET 3: PAGE 3 - BRIDE'S DETAILS          -->
+                <!-- ========================================== -->
+                <div class="sheet" data-sheet="3" style="z-index: 7;">
+                    <div class="sheet-face sheet-front page-texture">
+                        <div class="page-scroll relative flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-[#c5a059]/50 pb-1.5 mb-4">
+                                    <span class="font-cinzel text-[10px] tracking-[0.2em] text-[#997128] font-bold">PAGE 03 / BRIDE</span>
+                                    <span class="font-cinzel text-[10px] text-[#997128]">TYPE: P</span>
+                                </div>
+
+                                <!-- Bride Photo & Basic Info -->
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div class="photo-frame w-28 h-36 flex-shrink-0 rounded border-2 border-[#c5a059] shadow-md bg-[#efe8d8] p-1" onclick="triggerPhotoUpload('bridePhoto')">
+                                        <img id="bridePhoto" src="bride-photo-1.jpg"
+                                             onerror="this.src='https://placehold.co/280x360/f3ece0/8a641d?text=Bride+Photo+1'"
+                                             alt="Bride Photo" class="w-full h-full object-cover rounded-sm">
+                                        <div class="photo-overlay rounded-sm">
+                                            <i class="fa-solid fa-camera mb-1"></i>
+                                            <span>Edit</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-cinzel text-[9px] tracking-[0.2em] text-[#997128] uppercase">The Bride</p>
+                                        <h2 id="brideFullName" class="font-playfair text-xl font-bold text-[#2c241b] leading-tight">Maria Joseph</h2>
+                                        <p id="brideProfession" class="text-[13px] italic text-[#6e5f4b] mt-0.5">Dental Surgeon</p>
+                                        <div class="mt-2 pt-2 border-t border-[#c5a059]/30">
+                                            <span class="font-cinzel text-[9px] uppercase tracking-wider text-[#997128] block">Parish</span>
+                                            <p id="brideParish" class="text-[12.5px] font-semibold text-[#3e3429]">St. George Forane Church, Edappally</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Family Details Card -->
+                                <div class="bg-[#f8f3e8] border border-[#c5a059]/50 rounded-md p-3.5 space-y-2.5 text-[13.5px]">
+                                    <h3 class="font-cinzel text-[10px] tracking-[0.22em] text-[#8a641d] font-bold uppercase border-b border-[#c5a059]/30 pb-1">
+                                        <i class="fa-solid fa-users mr-1.5"></i>Family Details
+                                    </h3>
+                                    <div>
+                                        <span class="font-cinzel text-[9px] uppercase tracking-wider text-[#997128] block">Father</span>
+                                        <p id="brideFather" class="font-semibold text-[#2c241b]">Mr. Joseph George</p>
+                                    </div>
+                                    <div>
+                                        <span class="font-cinzel text-[9px] uppercase tracking-wider text-[#997128] block">Mother</span>
+                                        <p id="brideMother" class="font-semibold text-[#2c241b]">Mrs. Grace Joseph</p>
+                                    </div>
+                                    <div>
+                                        <span class="font-cinzel text-[9px] uppercase tracking-wider text-[#997128] block">Siblings</span>
+                                        <p id="brideSiblings" class="text-[#3e3429]">Nevin Joseph (Brother)</p>
+                                    </div>
+                                    <div>
+                                        <span class="font-cinzel text-[9px] uppercase tracking-wider text-[#997128] block">House Name &amp; Place</span>
+                                        <p id="brideAddress" class="text-[#3e3429]">Kallumkal House, Edappally, Kochi, Kerala</p>
+                                    </div>
+                                </div>
+
+                                <!-- Bride Quote -->
+                                <div class="mt-4 text-center px-3">
+                                    <p class="font-playfair italic text-[13px] text-[#6e5f4b]">
+                                        "Every love story is beautiful, but ours is truly my favorite grace from above."
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="mrz-text pt-2 text-center select-none">
+                                P&lt;INDJOSEPH&lt;&lt;MARIA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+                                BRIDE&lt;BLESSED&lt;FAMILY&lt;ERNAKULAM&lt;&lt;&lt;03
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sheet-face sheet-back">
+                        <div class="text-center opacity-35">
+                            <p class="font-cinzel text-xs tracking-[0.2em] text-[#8a641d]">SECTION IV</p>
+                            <p class="font-playfair italic text-lg text-[#5c4b36] mt-1">Our Moments</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- SHEET 4: PAGE 4 - OUR MOMENTS / GALLERY    -->
+                <!-- ========================================== -->
+                <div class="sheet" data-sheet="4" style="z-index: 6;">
+                    <div class="sheet-face sheet-front page-texture">
+                        <div class="page-scroll relative flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-[#c5a059]/50 pb-1.5 mb-3">
+                                    <span class="font-cinzel text-[10px] tracking-[0.2em] text-[#997128] font-bold">PAGE 04 / JOURNEY</span>
+                                    <span class="font-cinzel text-[10px] text-[#997128]">STORY</span>
+                                </div>
+
+                                <h2 class="text-center font-playfair text-xl font-bold text-[#2c241b] mb-3">Our Journey</h2>
+
+                                <!-- Polaroid Grid -->
+                                <div class="grid grid-cols-2 gap-3.5 px-1">
+                                    <div class="polaroid -rotate-2">
+                                        <div class="photo-frame h-28 bg-[#efe8d8]" onclick="triggerPhotoUpload('moment1')">
+                                            <img id="moment1" src="photo-1.jpg"
+                                                 onerror="this.src='https://placehold.co/300x260/f3ece0/8a641d?text=Photo+1'"
+                                                 class="w-full h-full object-cover">
+                                            <div class="photo-overlay"><i class="fa-solid fa-camera"></i></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="polaroid rotate-2 mt-2">
+                                        <div class="photo-frame h-28 bg-[#efe8d8]" onclick="triggerPhotoUpload('moment2')">
+                                            <img id="moment2" src="photo-2.jpg"
+                                                 onerror="this.src='https://placehold.co/300x260/f3ece0/8a641d?text=Photo+2'"
+                                                 class="w-full h-full object-cover">
+                                            <div class="photo-overlay"><i class="fa-solid fa-camera"></i></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="polaroid rotate-1">
+                                        <div class="photo-frame h-28 bg-[#efe8d8]" onclick="triggerPhotoUpload('moment3')">
+                                            <img id="moment3" src="photo-3.jpg"
+                                                 onerror="this.src='https://placehold.co/300x260/f3ece0/8a641d?text=Photo+3'"
+                                                 class="w-full h-full object-cover">
+                                            <div class="photo-overlay"><i class="fa-solid fa-camera"></i></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="polaroid -rotate-2 mt-2">
+                                        <div class="photo-frame h-28 bg-[#efe8d8]" onclick="triggerPhotoUpload('moment4')">
+                                            <img id="moment4" src="photo-4.jpg"
+                                                 onerror="this.src='https://placehold.co/300x260/f3ece0/8a641d?text=Photo+4'"
+                                                 class="w-full h-full object-cover">
+                                            <div class="photo-overlay"><i class="fa-solid fa-camera"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Stamp note -->
+                                <div class="mt-5 flex justify-center">
+                                    <div class="border border-dashed border-[#a67c37] rounded-full px-4 py-1 text-[10px] font-cinzel tracking-[0.18em] text-[#8a641d] uppercase">
+                                        Stamped With Love • 2027
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mrz-text pt-2 text-center select-none">
+                                P&lt;INDMEMORIES&lt;&lt;GALLERY&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+                                LOVE&lt;LAUGHTER&lt;FOREVER&lt;TOGETHER&lt;&lt;04
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sheet-face sheet-back">
+                        <div class="text-center opacity-35">
+                            <p class="font-cinzel text-xs tracking-[0.2em] text-[#8a641d]">SECTION V</p>
+                            <p class="font-playfair italic text-lg text-[#5c4b36] mt-1">Venues &amp; Map</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- SHEET 5: PAGE 5 - CHURCH & RECEPTION       -->
+                <!-- ========================================== -->
+                <div class="sheet" data-sheet="5" style="z-index: 5;">
+                    <div class="sheet-face sheet-front page-texture">
+                        <div class="page-scroll relative flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-[#c5a059]/50 pb-1.5 mb-3">
+                                    <span class="font-cinzel text-[10px] tracking-[0.2em] text-[#997128] font-bold">PAGE 05 / VENUES</span>
+                                    <span class="font-cinzel text-[10px] text-[#997128]">VISA STAMPS</span>
+                                </div>
+
+                                <!-- Church Card -->
+                                <div class="bg-[#fdfbf7] border-2 border-dashed border-[#c5a059] rounded-lg p-3.5 mb-3.5 shadow-sm relative">
+                                    <div class="flex items-center gap-2 text-[#997128] mb-1">
+                                        <i class="fa-solid fa-church text-sm"></i>
+                                        <span class="font-cinzel text-[10px] font-bold tracking-[0.18em] uppercase">Holy Matrimony (Church)</span>
+                                    </div>
+                                    <h3 id="churchName" class="font-playfair text-lg font-bold text-[#2c241b]">St. George Forane Church</h3>
+                                    <p id="churchAddress" class="text-[13px] text-[#5c4b36] mt-0.5 leading-snug">
+                                        Edappally, Kochi, Kerala — 682024
+                                    </p>
+                                    <p id="churchTime" class="font-cinzel text-[10px] tracking-[0.12em] text-[#8a641d] font-semibold mt-1.5">
+                                        <i class="fa-regular fa-clock mr-1"></i>Sun, Feb 14, 2027 • 11:00 AM
+                                    </p>
+                                    <a id="churchMapLink" href="https://maps.google.com/?q=St.+George+Forane+Church+Edappally+Kochi" target="_blank" rel="noopener noreferrer"
+                                       class="mt-2.5 inline-flex items-center justify-center gap-2 w-full py-2 px-3 rounded bg-gradient-to-r from-[#b38938] to-[#c5a059] text-white font-cinzel text-[10px] tracking-[0.15em] font-semibold shadow hover:opacity-95 transition">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        <span>Open Church in Google Maps</span>
+                                    </a>
+                                </div>
+
+                                <!-- Reception Card -->
+                                <div class="bg-[#fdfbf7] border-2 border-dashed border-[#c5a059] rounded-lg p-3.5 shadow-sm relative">
+                                    <div class="flex items-center gap-2 text-[#997128] mb-1">
+                                        <i class="fa-solid fa-champagne-glasses text-sm"></i>
+                                        <span class="font-cinzel text-[10px] font-bold tracking-[0.18em] uppercase">Wedding Reception</span>
+                                    </div>
+                                    <h3 id="receptionName" class="font-playfair text-lg font-bold text-[#2c241b]">Grand Heritage Convention Centre</h3>
+                                    <p id="receptionAddress" class="text-[13px] text-[#5c4b36] mt-0.5 leading-snug">
+                                        Near Lulu International Mall, NH 66, Kochi, Kerala
+                                    </p>
+                                    <p id="receptionTime" class="font-cinzel text-[10px] tracking-[0.12em] text-[#8a641d] font-semibold mt-1.5">
+                                        <i class="fa-regular fa-clock mr-1"></i>Sun, Feb 14, 2027 • 12:30 PM Onwards
+                                    </p>
+                                    <a id="receptionMapLink" href="https://maps.google.com/?q=Lulu+Mall+Kochi+Kerala" target="_blank" rel="noopener noreferrer"
+                                       class="mt-2.5 inline-flex items-center justify-center gap-2 w-full py-2 px-3 rounded bg-gradient-to-r from-[#b38938] to-[#c5a059] text-white font-cinzel text-[10px] tracking-[0.15em] font-semibold shadow hover:opacity-95 transition">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        <span>Open Reception in Google Maps</span>
+                                    </a>
+                                </div>
+
+                                <p class="text-center font-playfair italic text-[12px] text-[#6e5f4b] mt-3">
+                                    Your presence and prayers are the greatest gifts we could ask for.
+                                </p>
+                            </div>
+
+                            <div class="mrz-text pt-2 text-center select-none">
+                                P&lt;INDVENUE&lt;&lt;KOCHI&lt;&lt;KERALA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+                                CHURCH&lt;RECEPTION&lt;GOOGLE&lt;MAPS&lt;&lt;&lt;&lt;05
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sheet-face sheet-back">
+                        <div class="text-center opacity-35">
+                            <p class="font-cinzel text-xs tracking-[0.2em] text-[#8a641d]">SECTION VI</p>
+                            <p class="font-playfair italic text-lg text-[#5c4b36] mt-1">Leave a Wish</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- SHEET 6: PAGE 6 - WRITE A WISH             -->
+                <!-- ========================================== -->
+                <div class="sheet" data-sheet="6" style="z-index: 4;">
+                    <div class="sheet-face sheet-front page-texture">
+                        <div class="page-scroll relative flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-[#c5a059]/50 pb-1.5 mb-4">
+                                    <span class="font-cinzel text-[10px] tracking-[0.2em] text-[#997128] font-bold">PAGE 06 / WISHES</span>
+                                    <span class="font-cinzel text-[10px] text-[#997128]">BLESSINGS</span>
+                                </div>
+
+                                <div class="text-center mb-4">
+                                    <i class="fa-solid fa-feather-pointed text-2xl text-[#c5a059] mb-1"></i>
+                                    <h2 class="font-playfair text-xl font-bold text-[#2c241b]">Send Your Blessings</h2>
+                                    <p class="text-[13px] text-[#6e5f4b] italic">
+                                        Leave a warm wish for the couple. It will be stamped directly into our Guestbook!
+                                    </p>
+                                </div>
+
+                                <form id="wishForm" class="space-y-3.5 bg-[#f8f3e8] border border-[#c5a059]/50 rounded-lg p-4 shadow-inner">
+                                    <div>
+                                        <label for="guestName" class="block font-cinzel text-[10px] tracking-[0.18em] text-[#8a641d] font-bold uppercase mb-1">
+                                            Your Name
+                                        </label>
+                                        <input type="text" id="guestName" required placeholder="e.g., Arjun &amp; Family"
+                                            class="w-full px-3 py-2 rounded bg-[#fdfbf7] border border-[#c5a059]/60 focus:outline-none focus:border-[#8a641d] text-[14px] text-[#2c241b]">
+                                    </div>
+
+                                    <div>
+                                        <label for="guestMessage" class="block font-cinzel text-[10px] tracking-[0.18em] text-[#8a641d] font-bold uppercase mb-1">
+                                            Wedding Wish / Prayer
+                                        </label>
+                                        <textarea id="guestMessage" rows="4" required placeholder="Write your wishes and blessings here..."
+                                            class="w-full px-3 py-2 rounded bg-[#fdfbf7] border border-[#c5a059]/60 focus:outline-none focus:border-[#8a641d] text-[14px] text-[#2c241b] resize-none"></textarea>
+                                    </div>
+
+                                    <button type="submit"
+                                        class="w-full py-2.5 px-4 rounded bg-gradient-to-r from-[#997128] via-[#c5a059] to-[#997128] text-white font-cinzel text-[11px] tracking-[0.16em] font-bold shadow-md hover:opacity-95 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                                        <span>Send Wish &amp; Flip to Guestbook</span>
+                                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                                    </button>
+                                </form>
+
+                                <!-- Download Wedding Card Section -->
+                                <div class="mt-3.5 bg-[#fdfbf7] border border-dashed border-[#c5a059] rounded-lg p-3.5 text-center shadow-sm">
+                                    <p class="font-cinzel text-[9.5px] tracking-[0.18em] text-[#8a641d] font-bold uppercase mb-1">
+                                        Save As Keepsake
+                                    </p>
+                                    <p class="text-[12px] text-[#6e5f4b] mb-2.5">
+                                        Download a printable &amp; shareable Wedding Invitation Card image.
+                                    </p>
+                                    <button type="button" id="downloadCardBtn" onclick="downloadWeddingCard()"
+                                        class="w-full py-2 px-4 rounded border border-[#c5a059] bg-gradient-to-r from-[#f8f1e2] via-[#efe1c2] to-[#f8f1e2] text-[#7c5616] font-cinzel text-[10.5px] tracking-[0.15em] font-bold shadow-sm hover:brightness-95 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-download text-xs"></i>
+                                        <span>Download Wedding Card</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mrz-text pt-2 text-center select-none">
+                                P&lt;INDGUESTBOOK&lt;&lt;THANK&lt;YOU&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+                                GOD&lt;BLESS&lt;JOSEPH&lt;AND&lt;MARIA&lt;&lt;&lt;&lt;&lt;&lt;07
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sheet-face sheet-back cover-texture">
+                        <div class="text-center p-6">
+                            <i class="fa-solid fa-cross text-2xl text-[#c5a059] mb-2"></i>
+                            <p class="font-cinzel text-xs tracking-[0.2em] text-[#8a641d]">With Love &amp; Prayers</p>
+                            <p class="font-playfair italic text-xl text-[#2c241b] mt-1">Joseph &amp; Maria</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- SHEET 7: PAGE 7 - GUESTBOOK (WISHES WALL)  -->
+                <!-- ========================================== -->
+                <div class="sheet" data-sheet="7" style="z-index: 3;">
+                    <div class="sheet-face sheet-front page-texture">
+                        <div class="page-scroll relative flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between border-b border-[#c5a059]/50 pb-1.5 mb-3">
+                                    <span class="font-cinzel text-[10px] tracking-[0.2em] text-[#997128] font-bold">PAGE 07 / GUESTBOOK</span>
+                                    <span id="wishCountBadge" class="font-cinzel text-[10px] font-bold text-[#8a641d] bg-[#f6efe0] px-2 py-0.5 rounded-full border border-[#c5a059]/40">0 Wishes</span>
+                                </div>
+
+                                <div class="text-center mb-3">
+                                    <h2 class="font-playfair text-xl font-bold text-[#2c241b]">Blessings &amp; Wishes</h2>
+                                    <p class="text-[12px] text-[#6e5f4b] italic">Heartfelt messages from our loved ones</p>
+                                </div>
+
+                                <div id="wishesList" class="space-y-2.5"></div>
+                            </div>
+
+                            <div class="mrz-text pt-3 text-center select-none">
+                                P&lt;INDGUESTBOOK&lt;&lt;BLESSINGS&lt;WALL&lt;&lt;&lt;&lt;<br>
+                                THANK&lt;YOU&lt;FOR&lt;YOUR&lt;PRAYERS&lt;&lt;&lt;&lt;&lt;08
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sheet-face sheet-back cover-texture">
+                        <div class="gold-border-frame w-full h-full flex flex-col items-center justify-center p-6 text-center m-5">
+                            <i class="fa-solid fa-cross text-3xl text-[#c5a059] mb-3"></i>
+                            <p class="font-cinzel text-xs tracking-[0.25em] text-[#8a641d] uppercase">With Love &amp; Prayers</p>
+                            <p class="font-playfair italic text-2xl text-[#2c241b] mt-2">Joseph &amp; Maria</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Navigation Controls Below Passport -->
+        <div class="mt-4 flex items-center justify-center gap-3 z-50">
+            <button id="prevBtn" onclick="prevPage()"
+                class="w-10 h-10 rounded-full bg-[#fdfbf7] border border-[#c5a059] text-[#8a641d] shadow hover:bg-[#f4ebd8] disabled:opacity-40 transition flex items-center justify-center">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <div class="bg-[#fdfbf7]/95 border border-[#c5a059] rounded-full px-4 py-1.5 shadow flex items-center gap-2">
+                <span id="pageIndicator" class="font-cinzel text-xs font-bold tracking-[0.16em] text-[#8a641d] min-w-[78px] text-center">
+                    COVER
+                </span>
+            </div>
+
+            <button id="nextBtn" onclick="nextPage()"
+                class="w-10 h-10 rounded-full bg-[#fdfbf7] border border-[#c5a059] text-[#8a641d] shadow hover:bg-[#f4ebd8] disabled:opacity-40 transition flex items-center justify-center">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        <p class="text-[11px] font-cinzel tracking-[0.14em] text-[#5c4b36]/80 mt-2 text-center px-3">
+            <span class="hidden sm:inline">Scroll mouse wheel or use arrows to flip pages</span>
+            <span class="inline sm:hidden">Swipe right ← left to flip pages</span>
+        </p>
+    </main>
+
+    <!-- Custom Toast Message Box (No alert()) -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#2c241b] text-[#fdfbf7] border border-[#c5a059] px-4 py-2 rounded-full text-xs font-cinzel tracking-wider shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-[400]">
+        Message
+    </div>
+
+    <script>
+        /* =========================================================
+           EASY CUSTOMIZATION CONFIG — Edit all wedding details here
+           ========================================================= */
+        const WEDDING_CONFIG = {
+            monogram: "J & M",
+            coupleNames: "Joseph & Maria",
+            weddingDateISO: "2027-02-14T11:00:00+05:30",
+            displayDateShort: "February 14, 2027",
+            displayDateFull: "Sunday, Feb 14, 2027 • 11:00 AM",
+
+            firstMeet: "A warm coffee shop evening in Kochi turned into endless conversations, laughter, and a blessing we knew was meant to last forever.",
+            proposal: "Under golden sunset skies overlooking the hills of Munnar, Joseph asked the question — and Maria said \"Yes!\"",
+            bibleVerse: "\"Therefore what God has joined together, let no one separate.\"",
+            bibleVerseRef: "— Mark 10:9",
+
+            groom: {
+                name: "Joseph Thomas",
+                profession: "Software Architect",
+                parish: "St. Mary's Cathedral, Kottayam",
+                father: "Mr. Thomas Mathew",
+                mother: "Mrs. Annamma Thomas",
+                siblings: "Riya Thomas (Sister)",
+                address: "Puthenpurackal House, Pala, Kottayam, Kerala"
+            },
+
+            bride: {
+                name: "Maria Joseph",
+                profession: "Dental Surgeon",
+                parish: "St. George Forane Church, Edappally",
+                father: "Mr. Joseph George",
+                mother: "Mrs. Grace Joseph",
+                siblings: "Nevin Joseph (Brother)",
+                address: "Kallumkal House, Edappally, Kochi, Kerala"
+            },
+
+            church: {
+                name: "St. George Forane Church",
+                address: "Edappally, Kochi, Kerala — 682024",
+                time: "Sun, Feb 14, 2027 • 11:00 AM",
+                mapUrl: "https://maps.google.com/?q=St.+George+Forane+Church+Edappally+Kochi"
+            },
+
+            reception: {
+                name: "Grand Heritage Convention Centre",
+                address: "Near Lulu International Mall, NH 66, Kochi, Kerala",
+                time: "Sun, Feb 14, 2027 • 12:30 PM Onwards",
+                mapUrl: "https://maps.google.com/?q=Lulu+Mall+Kochi+Kerala"
+            },
+
+            songUrl: "song.mp3"
+        };
+
+        function applyConfig() {
+            document.getElementById('coverMonogram').textContent = WEDDING_CONFIG.monogram;
+            document.getElementById('coverCoupleNames').textContent = WEDDING_CONFIG.coupleNames;
+            document.getElementById('coverDateText').textContent = WEDDING_CONFIG.displayDateShort;
+
+            document.getElementById('p1CoupleNames').textContent = WEDDING_CONFIG.coupleNames;
+            document.getElementById('p1WeddingDate').textContent = WEDDING_CONFIG.displayDateFull;
+            document.getElementById('p1FirstMeet').textContent = WEDDING_CONFIG.firstMeet;
+            document.getElementById('p1Proposal').textContent = WEDDING_CONFIG.proposal;
+            document.getElementById('p1Verse').textContent = WEDDING_CONFIG.bibleVerse;
+            document.getElementById('p1VerseRef').textContent = WEDDING_CONFIG.bibleVerseRef;
+
+            document.getElementById('groomFullName').textContent = WEDDING_CONFIG.groom.name;
+            document.getElementById('groomProfession').textContent = WEDDING_CONFIG.groom.profession;
+            document.getElementById('groomParish').textContent = WEDDING_CONFIG.groom.parish;
+            document.getElementById('groomFather').textContent = WEDDING_CONFIG.groom.father;
+            document.getElementById('groomMother').textContent = WEDDING_CONFIG.groom.mother;
+            document.getElementById('groomSiblings').textContent = WEDDING_CONFIG.groom.siblings;
+            document.getElementById('groomAddress').textContent = WEDDING_CONFIG.groom.address;
+
+            document.getElementById('brideFullName').textContent = WEDDING_CONFIG.bride.name;
+            document.getElementById('brideProfession').textContent = WEDDING_CONFIG.bride.profession;
+            document.getElementById('brideParish').textContent = WEDDING_CONFIG.bride.parish;
+            document.getElementById('brideFather').textContent = WEDDING_CONFIG.bride.father;
+            document.getElementById('brideMother').textContent = WEDDING_CONFIG.bride.mother;
+            document.getElementById('brideSiblings').textContent = WEDDING_CONFIG.bride.siblings;
+            document.getElementById('brideAddress').textContent = WEDDING_CONFIG.bride.address;
+
+            document.getElementById('churchName').textContent = WEDDING_CONFIG.church.name;
+            document.getElementById('churchAddress').textContent = WEDDING_CONFIG.church.address;
+            document.getElementById('churchTime').innerHTML = `<i class="fa-regular fa-clock mr-1"></i>${WEDDING_CONFIG.church.time}`;
+            document.getElementById('churchMapLink').href = WEDDING_CONFIG.church.mapUrl;
+
+            document.getElementById('receptionName').textContent = WEDDING_CONFIG.reception.name;
+            document.getElementById('receptionAddress').textContent = WEDDING_CONFIG.reception.address;
+            document.getElementById('receptionTime').innerHTML = `<i class="fa-regular fa-clock mr-1"></i>${WEDDING_CONFIG.reception.time}`;
+            document.getElementById('receptionMapLink').href = WEDDING_CONFIG.reception.mapUrl;
+        }
+
+        /* =========================================================
+           3D PAGE FLIP NAVIGATION
+           ========================================================= */
+        const sheets = Array.from(document.querySelectorAll('.sheet'));
+        const totalPages = sheets.length - 1; // 0 = Cover, 1..7 = Pages
+        let currentPage = 0;
+
+        function updatePages(prevIdx = currentPage) {
+            sheets.forEach((sheet, idx) => {
+                sheet.classList.remove('curling-forward', 'curling-back', 'flipping');
+
+                if (idx === prevIdx && currentPage > prevIdx) {
+                    // Turning forward with a smooth curved bend
+                    sheet.style.zIndex = sheets.length + 10;
+                    sheet.classList.add('flipping', 'curling-forward', 'flipped');
+                    setTimeout(() => {
+                        sheet.classList.remove('curling-forward', 'flipping');
+                        sheet.style.zIndex = idx + 1;
+                    }, 900);
+                } else if (idx === currentPage && currentPage < prevIdx) {
+                    // Turning backward with a smooth curved bend
+                    sheet.style.zIndex = sheets.length + 10;
+                    sheet.classList.remove('flipped');
+                    sheet.classList.add('flipping', 'curling-back');
+                    setTimeout(() => {
+                        sheet.classList.remove('curling-back', 'flipping');
+                        sheet.style.zIndex = sheets.length - idx;
+                    }, 900);
+                } else if (idx < currentPage) {
+                    sheet.classList.add('flipped');
+                    sheet.style.zIndex = idx + 1;
+                } else {
+                    sheet.classList.remove('flipped');
+                    sheet.style.zIndex = sheets.length - idx;
+                }
+            });
+
+            const indicator = document.getElementById('pageIndicator');
+            indicator.textContent = currentPage === 0 ? "COVER" : `PAGE ${currentPage} / ${totalPages}`;
+            document.getElementById('prevBtn').disabled = currentPage === 0;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages;
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                const prev = currentPage;
+                currentPage++;
+                updatePages(prev);
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 0) {
+                const prev = currentPage;
+                currentPage--;
+                updatePages(prev);
+            }
+        }
+
+        function goToPage(num) {
+            const prev = currentPage;
+            currentPage = Math.max(0, Math.min(totalPages, num));
+            updatePages(prev);
+        }
+
+        // Scroll Wheel Support (with debounce so pages flip smoothly one by one)
+        let scrollLocked = false;
+        window.addEventListener('wheel', (e) => {
+            const targetScroll = e.target.closest('.page-scroll');
+            if (targetScroll) {
+                const atTop = targetScroll.scrollTop <= 0;
+                const atBottom = targetScroll.scrollTop + targetScroll.clientHeight >= targetScroll.scrollHeight - 2;
+                if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) {
+                    return; // Allow normal internal page scroll first
+                }
+            }
+
+            if (scrollLocked) return;
+            if (Math.abs(e.deltaY) < 25) return;
+
+            scrollLocked = true;
+            if (e.deltaY > 0) nextPage();
+            else prevPage();
+            setTimeout(() => scrollLocked = false, 650);
+        }, { passive: true });
+
+        // Horizontal Touch Swipe Support (Right-to-Left = Next Page, Left-to-Right = Previous Page)
+        let touchStartX = 0;
+        let touchStartY = 0;
+        const passportScene = document.getElementById('passportScene');
+
+        passportScene.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        passportScene.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            const dy = e.changedTouches[0].screenY - touchStartY;
+            // Only flip when swiping clearly horizontally (right-to-left or left-to-right)
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                if (dx < 0) nextPage();
+                else prevPage();
+            }
+        }, { passive: true });
+
+        /* =========================================================
+           COUNTDOWN TIMER
+           ========================================================= */
+        function updateCountdown() {
+            const target = new Date(WEDDING_CONFIG.weddingDateISO).getTime();
+            const now = Date.now();
+            const diff = Math.max(0, target - now);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+            document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+        }
+
+        /* =========================================================
+           WISHES GUESTBOOK (localStorage + Auto-flip to Page 7)
+           ========================================================= */
+        const WISHES_KEY = 'wedding_passport_wishes_v2';
+
+        function loadWishes() {
+            try {
+                const raw = localStorage.getItem(WISHES_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveWishes(wishes) {
+            try {
+                localStorage.setItem(WISHES_KEY, JSON.stringify(wishes));
+            } catch (e) {
+                console.warn('Could not save wishes:', e);
+            }
+        }
+
+        function renderWishes() {
+            const wishes = loadWishes();
+            const list = document.getElementById('wishesList');
+            const badge = document.getElementById('wishCountBadge');
+            badge.textContent = `${wishes.length} Wish${wishes.length === 1 ? '' : 'es'}`;
+
+            if (wishes.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-10 px-4 bg-[#f8f3e8]/60 border border-dashed border-[#c5a059]/50 rounded-lg">
+                        <i class="fa-regular fa-envelope-open text-2xl text-[#c5a059]/70 mb-2"></i>
+                        <p class="font-playfair italic text-[14px] text-[#6e5f4b]">
+                            No blessings yet. Be the first to send your wishes!
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = wishes.map(w => `
+                <div class="bg-[#fdfbf7] border border-[#c5a059]/60 rounded-md p-2.5 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="font-playfair font-bold text-[13.5px] text-[#2c241b]">${escapeHtml(w.name)}</span>
+                        <span class="text-[9px] font-cinzel text-[#997128] whitespace-nowrap">${escapeHtml(w.timestamp)}</span>
+                    </div>
+                    <p class="text-[12.5px] text-[#4e4234] leading-snug">${escapeHtml(w.message)}</p>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        document.getElementById('wishForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('guestName');
+            const msgInput = document.getElementById('guestMessage');
+            const name = nameInput.value.trim();
+            const message = msgInput.value.trim();
+            if (!name || !message) return;
+
+            const now = new Date();
+            const timestamp = now.toLocaleString('en-US', {
+                month: 'short', day: 'numeric', year: 'numeric',
+                hour: '2-digit', minute: '2-digit', hour12: true
+            });
+
+            const wishes = loadWishes();
+            // Add newest wish at the top of the Guestbook
+            wishes.unshift({ name, message, timestamp });
+            saveWishes(wishes);
+            renderWishes();
+
+            nameInput.value = '';
+            msgInput.value = '';
+            showToast('Your blessing has been stamped in the Guestbook!');
+            setTimeout(() => goToPage(7), 250);
+        });
+
+        /* =========================================================
+           DOWNLOAD WEDDING CARD (HTML5 Canvas PNG Generator)
+           ========================================================= */
+        function downloadWeddingCard() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1080;
+            canvas.height = 1520;
+            const ctx = canvas.getContext('2d');
+
+            // Luxury cream cardstock background
+            const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1520);
+            bgGrad.addColorStop(0, '#fdfbf7');
+            bgGrad.addColorStop(0.5, '#f8f2e4');
+            bgGrad.addColorStop(1, '#f1e7d2');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, 1080, 1520);
+
+            // Subtle double gold border
+            ctx.strokeStyle = '#c5a059';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(48, 48, 984, 1424);
+            ctx.lineWidth = 2;
+            ctx.strokeRect(66, 66, 948, 1388);
+
+            // Header text
+            ctx.fillStyle = '#997128';
+            ctx.textAlign = 'center';
+            ctx.font = '600 26px Georgia, serif';
+            ctx.fillText('HOLY MATRIMONY', 540, 175);
+
+            // Christian Cross Emblem
+            ctx.fillStyle = '#c5a059';
+            ctx.fillRect(530, 230, 20, 130);
+            ctx.fillRect(485, 268, 110, 20);
+            ctx.strokeStyle = '#8a641d';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(530, 230, 20, 130);
+            ctx.strokeRect(485, 268, 110, 20);
+
+            // Invitation Line
+            ctx.fillStyle = '#6e5f4b';
+            ctx.font = 'italic 30px Georgia, serif';
+            ctx.fillText('Together with their families, joyfully invite you', 540, 445);
+            ctx.fillText('to celebrate the wedding of', 540, 488);
+
+            // Couple Names
+            ctx.fillStyle = '#2c241b';
+            ctx.font = 'bold 84px Georgia, serif';
+            ctx.fillText(WEDDING_CONFIG.coupleNames, 540, 615);
+
+            // Divider line
+            ctx.strokeStyle = '#c5a059';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(310, 665);
+            ctx.lineTo(770, 665);
+            ctx.stroke();
+
+            // Wedding Date
+            ctx.fillStyle = '#8a641d';
+            ctx.font = 'bold 34px Georgia, serif';
+            ctx.fillText(WEDDING_CONFIG.displayDateFull, 540, 740);
+
+            // Church Details
+            ctx.fillStyle = '#997128';
+            ctx.font = 'bold 24px Georgia, serif';
+            ctx.fillText('CHURCH CEREMONY', 540, 860);
+            ctx.fillStyle = '#2c241b';
+            ctx.font = 'bold 36px Georgia, serif';
+            ctx.fillText(WEDDING_CONFIG.church.name, 540, 912);
+            ctx.fillStyle = '#5c4b36';
+            ctx.font = '26px Georgia, serif';
+            ctx.fillText(WEDDING_CONFIG.church.address, 540, 956);
+
+            // Reception Details
+            ctx.fillStyle = '#997128';
+            ctx.font = 'bold 24px Georgia, serif';
+            ctx.fillText('WEDDING RECEPTION', 540, 1080);
+            ctx.fillStyle = '#2c241b';
+            ctx.font = 'bold 36px Georgia, serif';
+            ctx.fillText(WEDDING_CONFIG.reception.name, 540, 1132);
+            ctx.fillStyle = '#5c4b36';
+            ctx.font = '26px Georgia, serif';
+            ctx.fillText(WEDDING_CONFIG.reception.address, 540, 1176);
+
+            // Bible Verse Footer
+            ctx.fillStyle = '#6e5f4b';
+            ctx.font = 'italic 26px Georgia, serif';
+            ctx.fillText(WEDDING_CONFIG.bibleVerse, 540, 1310);
+            ctx.fillStyle = '#997128';
+            ctx.font = 'bold 22px Georgia, serif';
+            ctx.fillText(WEDDING_CONFIG.bibleVerseRef, 540, 1352);
+
+            // Trigger PNG Download
+            const link = document.createElement('a');
+            link.download = `${WEDDING_CONFIG.coupleNames.replace(/[^a-zA-Z0-9]+/g, '_')}_Wedding_Card.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Wedding card downloaded!');
+        }
+
+        const photoUploadInput = document.getElementById('photoUploadInput');
+        let activePhotoImgId = null;
+        function triggerPhotoUpload(imgId) {
+            activePhotoImgId = imgId;
+            photoUploadInput.click();
+        }
+
+        photoUploadInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file || !activePhotoImgId) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                document.getElementById(activePhotoImgId).src = ev.target.result;
+                showToast('Photo updated!');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        /* =========================================================
+           MINIMAL BACKGROUND MUSIC PLAYER (AUTOPLAY ENABLED)
+           ========================================================= */
+        const bgAudio = document.getElementById('bgAudio');
+        const musicToggleBtn = document.getElementById('musicToggleBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        const audioFileInput = document.getElementById('audioFileInput');
+
+        if (WEDDING_CONFIG.songUrl) {
+            bgAudio.src = WEDDING_CONFIG.songUrl;
+        }
+
+        function setPlayingUI(playing) {
+            if (playing) {
+                musicIcon.className = 'fa-solid fa-compact-disc spinning text-base';
+            } else {
+                musicIcon.className = 'fa-solid fa-music text-sm';
+            }
+        }
+
+        // Auto-play audio on page open (with fallback on first user interaction for browser policies)
+        let autoplayHandled = false;
+        function tryAutoPlay() {
+            if (autoplayHandled || !bgAudio.src || !bgAudio.paused) return;
+            bgAudio.play().then(() => {
+                autoplayHandled = true;
+                setPlayingUI(true);
+                removeInteractionListeners();
+            }).catch(() => {
+                // Browser blocked immediate autoplay; will start on first tap/click/scroll
+            });
+        }
+
+        function removeInteractionListeners() {
+            ['click', 'touchstart', 'scroll', 'wheel', 'keydown'].forEach(evt => {
+                window.removeEventListener(evt, tryAutoPlay);
+            });
+        }
+
+        ['click', 'touchstart', 'scroll', 'wheel', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, tryAutoPlay, { passive: true });
+        });
+
+        musicToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!bgAudio.src) {
+                audioFileInput.click();
+                return;
+            }
+            if (bgAudio.paused) {
+                bgAudio.play().then(() => {
+                    autoplayHandled = true;
+                    setPlayingUI(true);
+                }).catch(() => {
+                    showToast('Tap again or choose a valid audio file.');
+                });
+            } else {
+                autoplayHandled = true;
+                bgAudio.pause();
+                setPlayingUI(false);
+            }
+        });
+
+        audioFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            bgAudio.src = url;
+            bgAudio.play().then(() => {
+                autoplayHandled = true;
+                setPlayingUI(true);
+                showToast('Playing your selected song!');
+            }).catch(() => showToast('Loaded song — tap music button to play.'));
+        });
+
+        /* =========================================================
+           TOAST NOTIFICATION HELPER
+           ========================================================= */
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            box.textContent = msg;
+            box.classList.remove('opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.add('opacity-0'), 2800);
+        }
+
+        /* Initialize */
+        window.addEventListener('load', () => {
+            applyConfig();
+            updatePages();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            renderWishes();
+            tryAutoPlay();
+        });
+    </script>
+</body>
+</html>
